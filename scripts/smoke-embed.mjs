@@ -22,6 +22,21 @@ const PORT = 9555
 const MOUNT = '/planchette/embed'
 const ZOOM = 0.62
 
+/**
+ * Delete a temp folder at the end of a run. On Windows, Electron's helper
+ * processes can hold a file in the profile for a moment after the main process
+ * is killed, and a single rm then fails with EBUSY: that crashed a run whose
+ * checks had all passed. Retry, and if the folder still cannot go, say so
+ * rather than fail: a leftover temp folder is not a failed check.
+ */
+async function removeTemp(dir) {
+  try {
+    await fs.rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
+  } catch (err) {
+    console.warn(`  note: could not remove ${dir}: ${err.code ?? err.message}`)
+  }
+}
+
 const results = []
 const check = (name, ok, detail = '') => {
   results.push({ name, ok })
@@ -335,9 +350,9 @@ try {
   await sleep(400)
   electron.kill('SIGKILL')
   server.close()
-  await fs.rm(stage, { recursive: true, force: true })
-  await fs.rm(OUT, { recursive: true, force: true })
-  await fs.rm(userData, { recursive: true, force: true })
+  await removeTemp(stage)
+  await removeTemp(OUT)
+  await removeTemp(userData)
 }
 
 const failed = results.filter((r) => !r.ok)
