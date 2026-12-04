@@ -273,7 +273,7 @@ typo is copied to `table.json.broken` before anything overwrites it.
 | ----- | ------- |
 | `present` | Boot into present mode. |
 | `display` | Which display present mode uses, as an index into the system's list. `null` is the primary display. |
-| `surface` | A surface preset id (`src/host/surface.ts`). Must match the panel, or sizes are wrong. |
+| `surface` | A surface preset id from `src/host/surface.ts`: `table55-4k`, `table65-4k`, `table75-4k`, `table46-fhd` or `wall2x55-4k`. Must match the panel, or sizes are wrong. An unknown id falls back to `table55-4k`, with an orange banner in present mode. |
 | `tuio.host`, `tuio.port` | Where to listen. `127.0.0.1` accepts only this computer; `0.0.0.0` accepts the network. |
 | `tuio.staleMs` | If the tracker sends nothing for this long, everything is lifted off the table. `0` turns this off. |
 | `calibration` | Applied to every position and angle before anything else sees it. |
@@ -387,6 +387,7 @@ table below).
 | Everything is mirrored, or turns the wrong way | **Table > Calibrate…** |
 | What the table shows trails the hand | [Measuring lag](#measuring-lag) |
 | Orange *Not 1:1* banner | `surface` does not match the display, or present mode is on the wrong display (`display`). |
+| Orange banner naming an unknown surface | `surface` in `table.json` is misspelled or not a preset. |
 
 ## On-site checklist
 

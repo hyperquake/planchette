@@ -10,7 +10,20 @@ from one version to the next.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- A 75 inch 4K table surface preset, `table75-4k`.
+
+### Changed
+
+- The README describes present mode, which runs an interface on a real table
+  over TUIO, and what it is for: studio tests, not running an exhibit.
+
+### Fixed
+
+- A `surface` in `table.json` that Planchette does not know used to be ignored
+  silently, so everything was drawn at the wrong size. Present mode now falls
+  back to `table55-4k` and says so in an orange banner on the table.
 
 ## [0.2.0-beta.3] - 2026-11-24
 
