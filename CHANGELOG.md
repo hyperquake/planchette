@@ -13,6 +13,11 @@ from one version to the next.
 ### Added
 
 - A 75 inch 4K table surface preset, `table75-4k`.
+- Each release attaches `planchette-sdk-<version>.tgz`, the SDK as a package
+  for other hosts that run Planchette interfaces: `sdk.js` and `three.js` to
+  ship to interfaces, a list of the bare specifiers they resolve to, and
+  `@planchette/sdk/protocol`, the wire types and `PROTOCOL_VERSION`, for the
+  host. See `docs/PROTOCOL.md`.
 
 ### Changed
 

@@ -79,7 +79,8 @@ is wrong.
 ## Bare specifiers
 
 Interfaces import `@planchette/sdk` and `three`. Those resolve two different ways, and
-**both have to be updated together**:
+**both have to be updated together** (with the copy in `scripts/pack-sdk.mjs`, which
+tells other hosts what to provide; packing fails if it differs from `PROVIDED`):
 
 | Environment  | Mechanism                                                        |
 | ------------ | ---------------------------------------------------------------- |
@@ -88,7 +89,7 @@ Interfaces import `@planchette/sdk` and `three`. Those resolve two different way
 
 To offer a new library, you need three things: a vendor entry under
 `src/vendor/`, a Vite lib config that emits a self-contained file into `dist/`,
-and an entry in `PROVIDED`. Copying a file out of `node_modules` usually does not
+and an entry in `PROVIDED` and in `scripts/pack-sdk.mjs`. Copying a file out of `node_modules` usually does not
 work, because packages like Three split their ESM build across several files.
 
 ## Testing
