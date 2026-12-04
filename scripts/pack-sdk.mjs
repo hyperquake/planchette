@@ -11,6 +11,12 @@
  *   @planchette/sdk/protocol  the wire types and PROTOCOL_VERSION, with no side
  *                             effects: what a host imports.
  *
+ * It also carries three.js, the same bundle the desktop app serves, and lists in
+ * package.json ("planchette.provided") every bare specifier the app provides to
+ * interfaces and the file that provides it. A host builds its import map from that
+ * list, so a sketch gets exactly what Planchette gives it. The list must match
+ * PROVIDED in electron/main.js; this script fails if it does not.
+ *
  * Not published to npm (yet). A consumer vendors the tarball from the release.
  * Self-contained: builds into its own staging folder, so it does not care what
  * dist/ holds or whether pack:web ran first.
@@ -25,6 +31,8 @@ const root = path.resolve(import.meta.dirname, '..')
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
 const stage = path.join(root, 'release', 'sdk-package')
 const artifact = `planchette-sdk-${pkg.version}.tgz`
+// three does not export its package.json; read it where it is installed.
+const threeVersion = JSON.parse(readFileSync(path.join(root, 'node_modules/three/package.json'), 'utf8')).version
 
 rmSync(stage, { recursive: true, force: true })
 mkdirSync(stage, { recursive: true })
@@ -35,6 +43,21 @@ await build({
   logLevel: 'warn',
   build: { outDir: stage, emptyOutDir: false },
 })
+
+// three.js, exactly as the desktop app serves it.
+await build({
+  configFile: path.join(root, 'vite.vendor.config.ts'),
+  logLevel: 'warn',
+  build: { outDir: stage, emptyOutDir: false },
+})
+
+// What the desktop app provides to interfaces, as files in this package.
+const PROVIDED = { '@planchette/sdk': 'sdk.js', three: 'three.js' }
+const appProvides = /const PROVIDED = \{([^}]*)\}/.exec(readFileSync(path.join(root, 'electron/main.js'), 'utf8'))
+const appKeys = [...(appProvides?.[1] ?? '').matchAll(/['"]?([@\w/.-]+)['"]?\s*:/g)].map((m) => m[1]).sort()
+if (appKeys.join() !== Object.keys(PROVIDED).sort().join()) {
+  throw new Error(`PROVIDED in electron/main.js (${appKeys.join(', ')}) and in this script differ; update both`)
+}
 
 // protocol.js: types.ts compiled alone, so a host gets PROTOCOL_VERSION without
 // pulling in the SDK's start-up.
@@ -56,6 +79,8 @@ execFileSync(process.execPath, [tsc, '-p', 'tsconfig.sdk.json'], { cwd: root, st
 cpSync(path.join(root, 'dist-types'), path.join(stage, 'types'), { recursive: true })
 
 copyFileSync(path.join(root, 'LICENSE'), path.join(stage, 'LICENSE'))
+// The bundle drops three's own notice, so ship its licence beside it.
+copyFileSync(path.join(root, 'node_modules/three/LICENSE'), path.join(stage, 'three.LICENSE'))
 writeFileSync(
   path.join(stage, 'README.md'),
   `# @planchette/sdk ${pkg.version}
@@ -68,6 +93,12 @@ and the wire protocol for hosts that run them.
   ships this file for its interfaces and never imports it.
 - \`@planchette/sdk/protocol\` (\`protocol.js\`): \`PROTOCOL_VERSION\` and the message,
   puck, touch and surface types, with no side effects. What a host imports.
+- \`three.js\`: Three.js as one file, the same bundle the desktop app serves (MIT,
+  \`three.LICENSE\`).
+
+\`planchette.provided\` in package.json maps each bare specifier the desktop app
+provides to interfaces to the file here that provides it. A host turns it into the
+import map it adds to each interface page.
 
 The protocol is described in
 [docs/PROTOCOL.md](https://github.com/hyperquake/planchette/blob/v${pkg.version}/docs/PROTOCOL.md),
@@ -93,9 +124,11 @@ writeFileSync(
       exports: {
         '.': { types: './types/index.d.ts', default: './sdk.js' },
         './protocol': { types: './types/types.d.ts', default: './protocol.js' },
+        './three.js': './three.js',
         './package.json': './package.json',
       },
-      files: ['sdk.js', 'protocol.js', 'types', 'LICENSE', 'README.md'],
+      files: ['sdk.js', 'protocol.js', 'three.js', 'three.LICENSE', 'types', 'LICENSE', 'README.md'],
+      planchette: { provided: PROVIDED, three: threeVersion },
     },
     null,
     2,
@@ -117,7 +150,16 @@ const [{ filename, files }] = JSON.parse(out)
 
 // Fail rather than ship a package missing what a consumer needs.
 const have = new Set(files.map((f) => f.path))
-const need = ['package.json', 'sdk.js', 'protocol.js', 'types/index.d.ts', 'types/types.d.ts', 'LICENSE', 'README.md']
+const need = [
+  'package.json',
+  'sdk.js',
+  'protocol.js',
+  'three.js',
+  'types/index.d.ts',
+  'types/types.d.ts',
+  'LICENSE',
+  'README.md',
+]
 const missing = need.filter((f) => !have.has(f))
 if (missing.length) throw new Error(`${filename} is missing ${missing.join(', ')}`)
 if (filename !== artifact) throw new Error(`npm named the package ${filename}, expected ${artifact}`)

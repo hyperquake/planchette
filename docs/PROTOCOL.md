@@ -113,11 +113,23 @@ interface. Each release attaches `planchette-sdk-<version>.tgz`, built by
 | ------ | ---------- | -------------- |
 | `@planchette/sdk` | `sdk.js`, the SDK itself. Importing it starts it: inside a frame it says `hello`, at the top level it runs solo. | Interfaces. A host ships this file to them and never imports it. |
 | `@planchette/sdk/protocol` | `PROTOCOL_VERSION` and the types on this page (`Puck`, `Touch`, `SurfaceInfo`, `TableState`, `HostMessage`, `AppMessage`), with no side effects. | Hosts. |
+| `@planchette/sdk/three.js` | Three.js as one file, the bundle the desktop app serves (MIT, `three.LICENSE`). | Interfaces, as `three`. A host ships it. |
 
-Interfaces import `@planchette/sdk` as a bare specifier, so a host must resolve
-it, as the desktop app does by injecting an import map into every interface
-page (`PROVIDED` in `electron/main.js`). The package is not published to npm;
-vendor the tarball from the release and pin its version.
+Interfaces import bare specifiers (`@planchette/sdk`, `three`), so a host must
+resolve them, as the desktop app does by injecting an import map into every
+interface page (`PROVIDED` in `electron/main.js`). The package's `package.json`
+lists the same map under `planchette.provided`, each specifier against the file
+in the package that provides it:
+
+```json
+"planchette": { "provided": { "@planchette/sdk": "sdk.js", "three": "three.js" }, "three": "0.185.1" }
+```
+
+Build the import map from that list rather than a copy of it, so an interface
+gets what Planchette gives it. If the interface page has its own import map,
+merge into it and let the interface's entries win, as the desktop app does. The
+package is not published to npm; vendor the tarball from the release and pin its
+version.
 
 ## Solo mode
 
