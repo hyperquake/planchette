@@ -16,6 +16,7 @@ export const PRESETS: Preset[] = [
   // 55" 16:9 diagonal = 1397mm, so width = 1397 * 3840 / hypot(3840, 2160).
   { id: 'table55-4k', label: '55" 4K table', widthPx: 3840, heightPx: 2160, widthMm: 1218 },
   { id: 'table65-4k', label: '65" 4K table', widthPx: 3840, heightPx: 2160, widthMm: 1439 },
+  { id: 'table75-4k', label: '75" 4K table', widthPx: 3840, heightPx: 2160, widthMm: 1660 },
   { id: 'table46-fhd', label: '46" 1080p table', widthPx: 1920, heightPx: 1080, widthMm: 1019 },
   { id: 'wall2x55-4k', label: '2 x 55" wall', widthPx: 7680, heightPx: 2160, widthMm: 2436 },
 ]

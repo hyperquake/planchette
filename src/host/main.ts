@@ -138,8 +138,17 @@ function loadPrefs(): Prefs {
 
 const prefs = loadPrefs()
 // The table's own surface, from table.json. Not saved: it is not a preference.
-if (PRESENT)
-  prefs.surface = PRESETS.some((p) => p.id === params.get('surface')) ? params.get('surface')! : prefs.surface
+// An id we do not know falls back to the default and says so on the table,
+// rather than quietly drawing everything at the wrong size.
+let unknownSurface: string | null = null
+if (PRESENT) {
+  const asked = params.get('surface') ?? ''
+  if (PRESETS.some((p) => p.id === asked)) prefs.surface = asked
+  else {
+    unknownSurface = asked
+    prefs.surface = PRESETS[0]!.id
+  }
+}
 const savePrefs = () => {
   if (EMBED) return
   localStorage.setItem(PREFS_KEY, JSON.stringify(prefs))
@@ -297,8 +306,17 @@ function applyZoom(): void {
   zoomReadout.textContent = `${Math.round(f * 100)}%`
   if (PRESENT) {
     const warn = $('#present-scale')
-    warn.hidden = f === 1
-    warn.textContent = `Not 1:1. This display is ${stage.clientWidth} x ${stage.clientHeight}, the surface is ${s.widthPx} x ${s.heightPx}.`
+    const lines: string[] = []
+    if (unknownSurface !== null)
+      lines.push(
+        `table.json names surface "${unknownSurface}", which Planchette does not know. Showing ${s.label}. Known: ${PRESETS.map((p) => p.id).join(', ')}.`,
+      )
+    if (f !== 1)
+      lines.push(
+        `Not 1:1. This display is ${stage.clientWidth} x ${stage.clientHeight}, the surface is ${s.widthPx} x ${s.heightPx}.`,
+      )
+    warn.hidden = lines.length === 0
+    warn.textContent = lines.join('\n')
   }
   $('#zoom-fit').classList.toggle('on', prefs.zoomMode === 'fit')
   $('#zoom-1').classList.toggle('on', prefs.zoomMode === 'fixed' && prefs.zoom === 1)

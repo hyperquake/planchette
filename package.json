@@ -9,7 +9,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Potion/planchette.git"
+    "url": "git+https://github.com/hyperquake/planchette.git"
   },
   "engines": {
     "node": ">=24"

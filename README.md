@@ -184,7 +184,13 @@ The data model deliberately mirrors [TUIO](https://www.tuio.org/), the open
 protocol for tangible surfaces: normalized coordinates, radians, a session id
 distinct from the marker class. MultiTaction's own stack can emit TUIO, so a
 hardware bridge is a transport swap behind `src/sdk/transport.ts` rather than a
-rewrite. No bridge is built yet.
+rewrite.
+
+The desktop app has that bridge: present mode fills a table's display and takes
+pucks and fingers over TUIO 1.1 (`/tuio/2Dobj` and `/tuio/2Dcur`), with puck
+assignment and calibration per machine. It is meant for trying an interface on
+a real table in the studio, not for running an exhibit: it has no content
+management, remote deploys or crash recovery. See [`docs/TABLE.md`](docs/TABLE.md).
 
 ## Not built yet
 
@@ -197,7 +203,6 @@ rewrite. No bridge is built yet.
   native pinch-zoom and `touch-action` behaviour do not fire. Fixing it properly
   means CDP touch injection in the Electron build.
 - **Multiple interfaces at once** in separate regions of the table.
-- **A hardware TUIO bridge**, and an app icon.
 
 ## License
 

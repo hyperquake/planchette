@@ -27,7 +27,7 @@ export function defaults() {
     present: false,
     /** Index into the system's display list for present mode; null is the primary display. */
     display: null,
-    /** A surface preset id from src/host/surface.ts; unknown ids fall back to the default there. */
+    /** A surface preset id from src/host/surface.ts; an unknown id falls back to the default and present mode shows a warning. */
     surface: 'table55-4k',
     tuio: {
       enabled: false,
