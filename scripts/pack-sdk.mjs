@@ -1,0 +1,126 @@
+/**
+ * Pack the SDK as release/planchette-sdk-<version>.tgz, an npm-shaped package
+ * attached to every release.
+ *
+ * For hosts other than Planchette that run Planchette interfaces (an exhibit
+ * player, for one). Two entry points:
+ *
+ *   @planchette/sdk           sdk.js, what an interface imports. Importing it
+ *                             starts the SDK (it connects to a host or goes solo),
+ *                             so a host ships it but never imports it.
+ *   @planchette/sdk/protocol  the wire types and PROTOCOL_VERSION, with no side
+ *                             effects: what a host imports.
+ *
+ * Not published to npm (yet). A consumer vendors the tarball from the release.
+ * Self-contained: builds into its own staging folder, so it does not care what
+ * dist/ holds or whether pack:web ran first.
+ */
+import { execFileSync } from 'node:child_process'
+import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+import { build } from 'vite'
+
+const root = path.resolve(import.meta.dirname, '..')
+const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
+const stage = path.join(root, 'release', 'sdk-package')
+const artifact = `planchette-sdk-${pkg.version}.tgz`
+
+rmSync(stage, { recursive: true, force: true })
+mkdirSync(stage, { recursive: true })
+
+// sdk.js, exactly as the desktop app serves it.
+await build({
+  configFile: path.join(root, 'vite.sdk.config.ts'),
+  logLevel: 'warn',
+  build: { outDir: stage, emptyOutDir: false },
+})
+
+// protocol.js: types.ts compiled alone, so a host gets PROTOCOL_VERSION without
+// pulling in the SDK's start-up.
+await build({
+  configFile: false,
+  logLevel: 'warn',
+  build: {
+    outDir: stage,
+    emptyOutDir: false,
+    target: 'es2022',
+    minify: false,
+    lib: { entry: path.join(root, 'src/sdk/types.ts'), formats: ['es'], fileName: () => 'protocol.js' },
+  },
+})
+
+// Type definitions, from the same tsconfig the workspace seed uses.
+const tsc = path.join(path.dirname(createRequire(import.meta.url).resolve('typescript/package.json')), 'bin', 'tsc')
+execFileSync(process.execPath, [tsc, '-p', 'tsconfig.sdk.json'], { cwd: root, stdio: 'inherit' })
+cpSync(path.join(root, 'dist-types'), path.join(stage, 'types'), { recursive: true })
+
+copyFileSync(path.join(root, 'LICENSE'), path.join(stage, 'LICENSE'))
+writeFileSync(
+  path.join(stage, 'README.md'),
+  `# @planchette/sdk ${pkg.version}
+
+The SDK for interfaces that run on [Planchette](https://github.com/hyperquake/planchette),
+and the wire protocol for hosts that run them.
+
+- \`@planchette/sdk\` (\`sdk.js\`): what an interface imports. Importing it starts it:
+  inside a frame it says \`hello\` to its host, at the top level it runs solo. A host
+  ships this file for its interfaces and never imports it.
+- \`@planchette/sdk/protocol\` (\`protocol.js\`): \`PROTOCOL_VERSION\` and the message,
+  puck, touch and surface types, with no side effects. What a host imports.
+
+The protocol is described in
+[docs/PROTOCOL.md](https://github.com/hyperquake/planchette/blob/v${pkg.version}/docs/PROTOCOL.md),
+the interface API in
+[docs/API.md](https://github.com/hyperquake/planchette/blob/v${pkg.version}/docs/API.md).
+
+Attached to each Planchette release; not published to npm.
+`,
+)
+writeFileSync(
+  path.join(stage, 'package.json'),
+  `${JSON.stringify(
+    {
+      name: '@planchette/sdk',
+      version: pkg.version,
+      description: 'The SDK for Planchette interfaces, and the wire protocol for hosts that run them.',
+      license: pkg.license,
+      author: pkg.author,
+      repository: { type: 'git', url: 'git+https://github.com/hyperquake/planchette.git' },
+      type: 'module',
+      main: './sdk.js',
+      types: './types/index.d.ts',
+      exports: {
+        '.': { types: './types/index.d.ts', default: './sdk.js' },
+        './protocol': { types: './types/types.d.ts', default: './protocol.js' },
+        './package.json': './package.json',
+      },
+      files: ['sdk.js', 'protocol.js', 'types', 'LICENSE', 'README.md'],
+    },
+    null,
+    2,
+  )}\n`,
+)
+
+// npm is npm.cmd on Windows, which node will not spawn without a shell; under
+// `npm run` the path to npm's own script is in npm_execpath.
+const npm = process.env.npm_execpath
+  ? [process.execPath, [process.env.npm_execpath]]
+  : [process.platform === 'win32' ? 'npm.cmd' : 'npm', []]
+rmSync(path.join(root, 'release', artifact), { force: true })
+const out = execFileSync(npm[0], [...npm[1], 'pack', '--json', '--pack-destination', '..'], {
+  cwd: stage,
+  encoding: 'utf8',
+  shell: !process.env.npm_execpath && process.platform === 'win32',
+})
+const [{ filename, files }] = JSON.parse(out)
+
+// Fail rather than ship a package missing what a consumer needs.
+const have = new Set(files.map((f) => f.path))
+const need = ['package.json', 'sdk.js', 'protocol.js', 'types/index.d.ts', 'types/types.d.ts', 'LICENSE', 'README.md']
+const missing = need.filter((f) => !have.has(f))
+if (missing.length) throw new Error(`${filename} is missing ${missing.join(', ')}`)
+if (filename !== artifact) throw new Error(`npm named the package ${filename}, expected ${artifact}`)
+
+rmSync(stage, { recursive: true, force: true })
+console.log(`release/${artifact} (${files.length} files)`)

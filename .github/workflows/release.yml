@@ -100,6 +100,10 @@ jobs:
       # independent, so it is only built here rather than on both runners.
       - run: npm run pack:web
 
+      # The SDK as a package, for other hosts that run Planchette interfaces.
+      # Platform independent, like the web build.
+      - run: npm run pack:sdk
+
       # A javascript action rather than the gh cli, for the same reason as the
       # windows job: it needs nothing but the runner's own node.
       - name: Publish release assets
@@ -117,6 +121,7 @@ jobs:
           files: |
             release/*.dmg
             release/planchette-web-*.zip
+            release/planchette-sdk-*.tgz
           fail_on_unmatched_files: true
 
       - name: Upload workflow artifacts (non-tag runs)
@@ -127,6 +132,7 @@ jobs:
           path: |
             release/*.dmg
             release/planchette-web-*.zip
+            release/planchette-sdk-*.tgz
           if-no-files-found: error
 
   windows:

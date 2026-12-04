@@ -103,6 +103,22 @@ snapshot instead would fail intermittently, roughly one frame in every few.
 Full state is sent every frame rather than deltas. The payload is tiny for a
 realistic number of contacts, and it is far easier to debug.
 
+## Other hosts
+
+Planchette is one host; anything that speaks this protocol can run an
+interface. Each release attaches `planchette-sdk-<version>.tgz`, built by
+`npm run pack:sdk`, an npm-shaped package with two entry points:
+
+| Import | What it is | Who imports it |
+| ------ | ---------- | -------------- |
+| `@planchette/sdk` | `sdk.js`, the SDK itself. Importing it starts it: inside a frame it says `hello`, at the top level it runs solo. | Interfaces. A host ships this file to them and never imports it. |
+| `@planchette/sdk/protocol` | `PROTOCOL_VERSION` and the types on this page (`Puck`, `Touch`, `SurfaceInfo`, `TableState`, `HostMessage`, `AppMessage`), with no side effects. | Hosts. |
+
+Interfaces import `@planchette/sdk` as a bare specifier, so a host must resolve
+it, as the desktop app does by injecting an import map into every interface
+page (`PROVIDED` in `electron/main.js`). The package is not published to npm;
+vendor the tarball from the release and pin its version.
+
 ## Solo mode
 
 If the SDK finds itself at the top level rather than in an iframe, it starts a
