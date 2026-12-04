@@ -10,6 +10,14 @@ from one version to the next.
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.2.0-beta.4] - 2026-12-04
+
+A fourth beta of 0.2.0. Other hosts can now run Planchette interfaces, from an
+SDK package attached to the release, and a 75 inch table preset. Published as a
+pre-release.
+
 ### Added
 
 - A 75 inch 4K table surface preset, `table75-4k`.
@@ -176,7 +184,8 @@ First release.
 - Four surface presets, an inspector showing raw wire values, and puck
   arrangements that survive a reload.
 
-[Unreleased]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.3...HEAD
+[Unreleased]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.4...HEAD
+[0.2.0-beta.4]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.3...v0.2.0-beta.4
 [0.2.0-beta.3]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.2...v0.2.0-beta.3
 [0.2.0-beta.2]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.1...v0.2.0-beta.2
 [0.2.0-beta.1]: https://github.com/hyperquake/planchette/compare/v0.1.1...v0.2.0-beta.1
