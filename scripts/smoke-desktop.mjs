@@ -27,6 +27,21 @@ const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'planchette-smoke-'))
 const userData = await fs.mkdtemp(path.join(os.tmpdir(), 'planchette-udata-'))
 
 /**
+ * Delete a temp folder at the end of a run. On Windows, Electron's helper
+ * processes can hold a file in the profile for a moment after the main process
+ * is killed, and a single rm then fails with EBUSY: that crashed a run whose
+ * checks had all passed. Retry, and if the folder still cannot go, say so
+ * rather than fail: a leftover temp folder is not a failed check.
+ */
+async function removeTemp(dir) {
+  try {
+    await fs.rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
+  } catch (err) {
+    console.warn(`  note: could not remove ${dir}: ${err.code ?? err.message}`)
+  }
+}
+
+/**
  * A table configured the way one would be on site: TUIO on, two pucks enrolled,
  * a control puck. On a port picked at random, so a tracker or a second run on
  * this machine cannot collide. The rest of the run never sends TUIO, so this
@@ -921,8 +936,8 @@ try {
   renderer.close()
   mainProcess.close()
   await stop(electron)
-  await fs.rm(workspace, { recursive: true, force: true })
-  await fs.rm(userData, { recursive: true, force: true })
+  await removeTemp(workspace)
+  await removeTemp(userData)
 }
 
 /**
@@ -1070,8 +1085,8 @@ try {
     renderer.close()
     mainProcess.close()
     await stop(electron)
-    await fs.rm(ws, { recursive: true, force: true })
-    await fs.rm(data, { recursive: true, force: true })
+    await removeTemp(ws)
+    await removeTemp(data)
   }
 }
 
