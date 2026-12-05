@@ -12,10 +12,31 @@ from one version to the next.
 
 ### Added
 
+- `table.content(path)` reads an interface's own content file, and
+  `table.on('content')` hears newer versions. In the desktop app, saving a file
+  read this way sends it to the running interface instead of reloading it, so
+  pucks and open menus stay put.
+- Host events: `table.on('host:<name>')` hears a named moment from whatever runs
+  the table, and `table.send(name, data)` tells it one. The inspector's new
+  **Host events** panel fires them and logs what an interface sends; so do
+  `sim.host()` and `sim.sends`.
+- The protocol gains `content`, `send` and `host` messages. Unknown message types
+  were already ignored both ways, so older interfaces and older hosts keep
+  working, and the version marker stays `1`.
+- The SDK package carries a host conformance check: a scripted session on a
+  table and every message Planchette's host sends for it
+  (`@planchette/sdk/conformance/`), so another host can confirm it behaves the
+  same. See "Host conformance" in `docs/PROTOCOL.md`.
 - A folder with an `index.html` at its top opens as a workspace of one
   interface (**File > Add Workspace…**): the app runs and watches it where it is
   and seeds nothing into it, so a designer can work in a project repository's
   `sketch/` folder directly.
+
+### Changed
+
+- The `radial-atlas` example reads its content with `table.content()`, rebuilds
+  its menus when the file is saved, clears the stage on `host:reset`, and sends
+  `plate` when a plate is shown.
 
 ## [0.2.0-beta.4] - 2026-12-04
 

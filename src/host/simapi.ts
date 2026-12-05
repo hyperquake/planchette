@@ -17,6 +17,10 @@ export interface SimApi {
   state(): TableState
   /** Ids of the apps currently available. */
   readonly apps: string[]
+  /** Send the app a named moment, as table.on('host:<name>') hears it. */
+  host(name: string, data?: unknown): void
+  /** What the app sent with table.send, oldest first (the last 100). */
+  readonly sends: ReadonlyArray<{ name: string; data: unknown; t: number }>
 }
 
 /**
@@ -35,6 +39,8 @@ export function installSimApi(
   selectApp: (appId: string) => void,
   /** Shows or hides the inspector through the same path the menu uses. */
   showInspector: (on: boolean) => void,
+  /** Named moments, through the same path the inspector uses, so both are logged. */
+  host: { send(name: string, data?: unknown): void; sends: ReadonlyArray<{ name: string; data: unknown; t: number }> },
 ): SimApi {
   const toNorm = (mmX: number, mmY: number) => {
     const s = model.getSurface()
@@ -79,6 +85,13 @@ export function installSimApi(
     // list changes when the user adds a folder or switches workspace.
     get apps() {
       return apps()
+    },
+    host(name, data = null) {
+      if (typeof name !== 'string' || !name) throw new TypeError('sim.host: name must be a non-empty string')
+      host.send(name, data)
+    },
+    get sends() {
+      return [...host.sends]
     },
   }
 

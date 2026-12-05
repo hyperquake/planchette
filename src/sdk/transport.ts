@@ -1,5 +1,6 @@
 import {
   PROTOCOL_VERSION,
+  type AppMessage,
   type HostMessage,
   type Puck,
   type SurfaceInfo,
@@ -18,6 +19,16 @@ export interface Sink {
   config(surface: SurfaceInfo, state: TableState): void
   state(state: TableState): void
   event(name: TableEventName, data: Puck | Touch): void
+  content(path: string, data: unknown): void
+  host(name: string, data: unknown): void
+}
+
+/**
+ * Say something to the host. Every message is safe to send to any host, since a
+ * host ignores types it does not know; in solo mode there is no host to tell.
+ */
+export function postToHost(msg: AppMessage): void {
+  if (window.parent !== window) window.parent.postMessage(msg, '*')
 }
 
 /**
@@ -49,6 +60,10 @@ function connectToHost(sink: Sink): void {
       sink.state(m.state)
     } else if (m.type === 'event') {
       sink.event(m.name, m.data)
+    } else if (m.type === 'content' && typeof m.path === 'string') {
+      sink.content(m.path, m.data)
+    } else if (m.type === 'host' && typeof m.name === 'string' && m.name) {
+      sink.host(m.name, m.data)
     }
   })
 
@@ -57,7 +72,7 @@ function connectToHost(sink: Sink): void {
   let tries = 0
   const hello = () => {
     if (configured || tries++ > 40) return
-    window.parent.postMessage({ __table: PROTOCOL_VERSION, type: 'hello', sdkVersion: SDK_VERSION }, '*')
+    postToHost({ __table: PROTOCOL_VERSION, type: 'hello', sdkVersion: SDK_VERSION })
     setTimeout(hello, 250)
   }
   hello()

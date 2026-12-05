@@ -84,15 +84,36 @@ export interface TableEventMap {
   touchend: Touch
 }
 
-/** Host to app. */
+/**
+ * Host to app.
+ *
+ * `content` and `host` were added in 0.2.0-beta.5 without changing
+ * PROTOCOL_VERSION: an SDK that does not know a message type ignores it, so an
+ * older interface on a newer host, and a newer interface on an older host, both
+ * keep working. The newer interface just never hears those messages.
+ */
 export type HostMessage =
   | { __table: typeof PROTOCOL_VERSION; type: 'config'; surface: SurfaceInfo; state: TableState }
   | { __table: typeof PROTOCOL_VERSION; type: 'state'; state: TableState }
   | { __table: typeof PROTOCOL_VERSION; type: 'event'; name: TableEventName; data: Puck | Touch }
+  /** A newer version of a file the app read with table.content(path). */
+  | { __table: typeof PROTOCOL_VERSION; type: 'content'; path: string; data: unknown }
+  /** A named moment from whatever runs the table, e.g. `reset`. */
+  | { __table: typeof PROTOCOL_VERSION; type: 'host'; name: string; data: unknown }
 
-/** App to host. */
-export type AppMessage = {
-  __table: typeof PROTOCOL_VERSION
-  type: 'hello'
-  sdkVersion: string
+/**
+ * App to host. As above, a host ignores types it does not know, so `content`
+ * and `send` (0.2.0-beta.5) are safe to send to any host.
+ */
+export type AppMessage =
+  | { __table: typeof PROTOCOL_VERSION; type: 'hello'; sdkVersion: string }
+  /** The app read this file (relative to its own folder): tell it when it changes. */
+  | { __table: typeof PROTOCOL_VERSION; type: 'content'; path: string }
+  /** A named moment from the app, for whatever runs the table, e.g. `share`. */
+  | { __table: typeof PROTOCOL_VERSION; type: 'send'; name: string; data: unknown }
+
+/** A content file's new version, as table.on('content') hands it over. */
+export interface ContentUpdate {
+  path: string
+  data: unknown
 }
