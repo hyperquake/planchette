@@ -218,6 +218,22 @@ const inspector = EMBED || PRESENT ? null : new Inspector($('#inspector'), model
 // state snapshot is sent separately, once per frame.
 model.subscribe((name, data) => frame.sendEvent(name, data))
 
+// Named moments both ways (table.on('host:<name>') and table.send). Planchette has
+// nothing of its own to say or hear, so these are for the designer: the inspector
+// fires them and logs what the app sends, and so does window.sim.
+const MAX_SENDS = 100
+const sends: Array<{ name: string; data: unknown; t: number }> = []
+frame.onSend = (name, data) => {
+  sends.push({ name, data, t: performance.now() })
+  if (sends.length > MAX_SENDS) sends.shift()
+  inspector?.logHost('send', name, data)
+}
+function sendHost(name: string, data: unknown = null): void {
+  frame.sendHost(name, data)
+  inspector?.logHost('host', name, data)
+}
+if (inspector) inspector.onFireHost = sendHost
+
 // A real table, in the desktop build. Inert until table.json turns TUIO on: the
 // main process sends nothing, so this is just a subscription.
 const tuioInput = window.planchette && !EMBED ? installTuio(model, window.planchette) : null
@@ -259,6 +275,7 @@ installSimApi(
     savePrefs()
     applyInspector()
   },
+  { send: sendHost, sends },
 )
 
 /* ---------------- present mode ---------------- */
@@ -365,10 +382,32 @@ async function refreshApps(force = false): Promise<void> {
 appSelect.addEventListener('change', () => selectApp(appSelect.value))
 
 // A file changed on disk. Reload the app being viewed, and pick up new folders.
-appSource.onChange((appId) => {
+// When every changed file is one the app read with table.content(), send it the
+// new contents instead: the app keeps its state, and the designer sees the edit.
+appSource.onChange((appId, files) => {
   void refreshApps()
-  if (!appId || appId === frame.currentApp) frame.reload()
+  if (appId && appId !== frame.currentApp) return
+  const read = new Set(frame.contentPaths())
+  if (appId && files?.length && files.every((f) => read.has(f))) void pushContent(appId, files)
+  else frame.reload()
 })
+
+async function pushContent(appId: string, files: string[]): Promise<void> {
+  const base = new URL(appSource.urlFor(appId), location.href)
+  for (const path of files) {
+    try {
+      const r = await fetch(new URL(path, base), { cache: 'no-store' })
+      if (!r.ok) throw new Error(`answered ${r.status}`)
+      frame.pushContent(path, await r.json())
+    } catch (err) {
+      // Half-saved or not valid JSON: the app's own read would have failed the
+      // same way, so reload and let it show its error rather than go quiet.
+      console.warn(`[planchette] could not send ${path}, reloading`, err)
+      frame.reload()
+      return
+    }
+  }
+}
 
 window.planchette?.onReloadApp(() => frame.reload())
 

@@ -444,6 +444,58 @@ try {
   `)
   check('file watcher reloads the app', stampBefore === 1 && reloaded === true)
 
+  // Saving a file the interface read with table.content() sends it the new
+  // contents instead of reloading it. radial-atlas reads content/content.json.
+  await evaluate("sim.loadApp('radial-atlas'); return 1")
+  const atlasStatus = (n) => `
+    const w = document.getElementById('appframe').contentWindow;
+    for (let i = 0; i < 80; i++) {
+      const s = w.document?.getElementById('status')?.textContent ?? '';
+      if (w.location.pathname.endsWith('/radial-atlas/index.html') && ${n === null ? "s.includes('collections')" : `s.includes('${n} collections')`}) return s;
+      await new Promise(r => setTimeout(r, 100));
+    }
+    return null;
+  `
+  const atlasBefore = await evaluate(atlasStatus(null))
+  const contentFile = path.join(workspace, 'radial-atlas', 'content', 'content.json')
+  const atlas = JSON.parse(await fs.readFile(contentFile, 'utf8'))
+  const fewer = atlas.collections.length - 1
+  await evaluate("document.getElementById('appframe').contentWindow.__smokeStamp = 2; return 1")
+  await fs.writeFile(contentFile, JSON.stringify({ ...atlas, collections: atlas.collections.slice(1) }, null, 2))
+  const atlasAfter = await evaluate(atlasStatus(fewer))
+  const keptState = await evaluate("return document.getElementById('appframe').contentWindow.__smokeStamp ?? null")
+  check(
+    'saved content reaches the interface without a reload',
+    Boolean(atlasBefore) && Boolean(atlasAfter) && keptState === 2,
+    `${atlasAfter ?? 'no update'}; ${keptState === 2 ? 'not reloaded' : 'reloaded'}`,
+  )
+
+  // Named moments both ways: sim.host reaches table.on('host:<name>'), and
+  // table.send reaches sim.sends. The interface's own SDK, through its import map.
+  const moments = await evaluate(`
+    const w = document.getElementById('appframe').contentWindow;
+    await w.eval("import('@planchette/sdk').then(m => { window.__heard = []; m.table.on('host:smoke', d => window.__heard.push(d)); m.table.send('smoke', { n: 1 }) })");
+    sim.host('smoke', { n: 2 });
+    for (let i = 0; i < 20 && !(w.__heard?.length && sim.sends.some(s => s.name === 'smoke')); i++) {
+      await new Promise(r => setTimeout(r, 100));
+    }
+    return { heard: w.__heard ?? [], sent: sim.sends.filter(s => s.name === 'smoke').map(s => s.data) };
+  `)
+  check(
+    'host events reach the interface and its sends reach the host',
+    moments?.heard?.[0]?.n === 2 && moments?.sent?.[0]?.n === 1,
+    JSON.stringify(moments),
+  )
+  // Back to dial-demo, which the checks below draw with.
+  await evaluate(`
+    sim.loadApp('dial-demo');
+    const f = document.getElementById('appframe');
+    for (let i = 0; i < 60 && !(f.contentDocument?.querySelectorAll('.dial').length); i++) {
+      await new Promise(r => setTimeout(r, 100));
+    }
+    return 1;
+  `)
+
   // The seeded workspace carries agent guidance, including a dotfile directory
   // that electron-builder's extraResources globbing could plausibly drop.
   const guidance = await fs.readdir(workspace)

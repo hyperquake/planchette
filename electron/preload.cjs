@@ -31,7 +31,7 @@ contextBridge.exposeInMainWorld('planchette', {
   onCalibrate: (cb) => ipcRenderer.on('app:calibrate', () => cb()),
   onLatency: (cb) => ipcRenderer.on('app:latency', () => cb()),
 
-  onAppsChanged: (cb) => ipcRenderer.on('apps:changed', (_e, appId) => cb(appId)),
+  onAppsChanged: (cb) => ipcRenderer.on('apps:changed', (_e, appId, files) => cb(appId, files ?? null)),
   onReloadApp: (cb) => ipcRenderer.on('app:reload', () => cb()),
   onChooseWorkspace: (cb) => ipcRenderer.on('app:choose-workspace', () => cb()),
   onForgetWorkspace: (cb) => ipcRenderer.on('app:forget-workspace', () => cb()),

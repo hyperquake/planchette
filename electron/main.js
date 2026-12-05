@@ -529,6 +529,10 @@ function watchWorkspace() {
   watcher = null
   let timer = null
   let lastApp = null
+  // What changed inside each interface folder, as posix paths, so the renderer can
+  // push an edited content file instead of reloading. Null once a change arrives
+  // without a filename (fs.watch may omit it): then nobody can say, and it reloads.
+  let files = new Map()
 
   try {
     let target = workspace
@@ -539,13 +543,21 @@ function watchWorkspace() {
     }
     watcher = fs.watch(target, { recursive: true }, (_event, filename) => {
       if (filename) {
-        const first = String(filename).split(path.sep)[0]
+        const [first, ...rest] = String(filename).split(path.sep)
         lastApp = first || null
+        if (lastApp && files.get(lastApp) !== null) {
+          if (!files.has(lastApp)) files.set(lastApp, new Set())
+          if (rest.length) files.get(lastApp).add(rest.join('/'))
+        }
+      } else if (lastApp) {
+        files.set(lastApp, null)
       }
       clearTimeout(timer)
       timer = setTimeout(() => {
-        send('apps:changed', lastApp)
+        const changed = lastApp ? files.get(lastApp) : null
+        send('apps:changed', lastApp, changed ? [...changed] : null)
         lastApp = null
+        files = new Map()
       }, 150)
     })
   } catch (err) {

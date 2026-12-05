@@ -1,5 +1,6 @@
 import {
   PROTOCOL_VERSION,
+  type AppMessage,
   type HostMessage,
   type Puck,
   type TableEventName,
@@ -24,6 +25,10 @@ export class AppFrame {
   private holding = false
   /** Touches that started while holding. The app never hears of them, start to end. */
   private held = new Set<number>()
+  /** Files the current app read with table.content(), relative to its folder. */
+  private contentRead = new Set<string>()
+  /** Called with each named moment the app sends (table.send). */
+  onSend: (name: string, data: unknown) => void = () => {}
 
   constructor(
     iframe: HTMLIFrameElement,
@@ -43,6 +48,7 @@ export class AppFrame {
 
   load(appId: string): void {
     this.connected = false
+    this.contentRead.clear()
     this.currentApp = appId
     this.iframe.src = appSource.urlFor(appId)
   }
@@ -60,10 +66,34 @@ export class AppFrame {
     this.holding = on
   }
 
+  /** The files the current app read with table.content(): only these are pushed. */
+  contentPaths(): string[] {
+    return [...this.contentRead]
+  }
+
+  /** A newer version of a file the app read, sent instead of reloading it. */
+  pushContent(path: string, data: unknown): void {
+    if (this.contentRead.has(path)) this.post({ __table: PROTOCOL_VERSION, type: 'content', path, data })
+  }
+
+  /** A named moment for the app, as whatever runs a real table would send it. */
+  sendHost(name: string, data: unknown = null): void {
+    this.post({ __table: PROTOCOL_VERSION, type: 'host', name, data })
+  }
+
   private onMessage = (ev: MessageEvent): void => {
     if (ev.source !== this.iframe.contentWindow) return
-    const m = ev.data as { __table?: number; type?: string } | undefined
-    if (!m || m.__table !== PROTOCOL_VERSION || m.type !== 'hello') return
+    const m = ev.data as AppMessage | undefined
+    if (!m || m.__table !== PROTOCOL_VERSION) return
+    if (m.type === 'content') {
+      if (typeof m.path === 'string' && m.path) this.contentRead.add(m.path)
+      return
+    }
+    if (m.type === 'send') {
+      if (typeof m.name === 'string' && m.name) this.onSend(m.name, m.data)
+      return
+    }
+    if (m.type !== 'hello') return
 
     this.connected = true
     this.sendConfig()
