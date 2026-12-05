@@ -26,6 +26,7 @@ import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } 
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { build } from 'vite'
+import { conformanceMessages, MESSAGES, SCENARIO } from './conformance.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const pkg = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8'))
@@ -78,6 +79,14 @@ const tsc = path.join(path.dirname(createRequire(import.meta.url).resolve('types
 execFileSync(process.execPath, [tsc, '-p', 'tsconfig.sdk.json'], { cwd: root, stdio: 'inherit' })
 cpSync(path.join(root, 'dist-types'), path.join(stage, 'types'), { recursive: true })
 
+// The host conformance script and what this host sends for it, refused if stale.
+if (readFileSync(MESSAGES, 'utf8') !== (await conformanceMessages())) {
+  throw new Error('conformance/messages.json is stale: run node scripts/conformance.mjs and review the diff')
+}
+mkdirSync(path.join(stage, 'conformance'))
+copyFileSync(SCENARIO, path.join(stage, 'conformance', 'scenario.json'))
+copyFileSync(MESSAGES, path.join(stage, 'conformance', 'messages.json'))
+
 copyFileSync(path.join(root, 'LICENSE'), path.join(stage, 'LICENSE'))
 // The bundle drops three's own notice, so ship its licence beside it.
 copyFileSync(path.join(root, 'node_modules/three/LICENSE'), path.join(stage, 'three.LICENSE'))
@@ -93,6 +102,10 @@ and the wire protocol for hosts that run them.
   ships this file for its interfaces and never imports it.
 - \`@planchette/sdk/protocol\` (\`protocol.js\`): \`PROTOCOL_VERSION\` and the message,
   puck, touch and surface types, with no side effects. What a host imports.
+- \`conformance/\`: a scripted session on a table (\`scenario.json\`) and every message
+  Planchette's own host sends an interface for it (\`messages.json\`). Another host
+  plays the same script and should send the same messages; see
+  [docs/PROTOCOL.md](https://github.com/hyperquake/planchette/blob/v${pkg.version}/docs/PROTOCOL.md#host-conformance).
 - \`three.js\`: Three.js as one file, the same bundle the desktop app serves (MIT,
   \`three.LICENSE\`).
 
@@ -125,9 +138,10 @@ writeFileSync(
         '.': { types: './types/index.d.ts', default: './sdk.js' },
         './protocol': { types: './types/types.d.ts', default: './protocol.js' },
         './three.js': './three.js',
+        './conformance/*': './conformance/*',
         './package.json': './package.json',
       },
-      files: ['sdk.js', 'protocol.js', 'three.js', 'three.LICENSE', 'types', 'LICENSE', 'README.md'],
+      files: ['sdk.js', 'protocol.js', 'three.js', 'three.LICENSE', 'types', 'conformance', 'LICENSE', 'README.md'],
       planchette: { provided: PROVIDED, three: threeVersion },
     },
     null,
@@ -157,6 +171,8 @@ const need = [
   'three.js',
   'types/index.d.ts',
   'types/types.d.ts',
+  'conformance/scenario.json',
+  'conformance/messages.json',
   'LICENSE',
   'README.md',
 ]

@@ -149,6 +149,30 @@ merge into it and let the interface's entries win, as the desktop app does. The
 package is not published to npm; vendor the tarball from the release and pin its
 version.
 
+### Host conformance
+
+The package also carries `conformance/scenario.json`, a scripted session on a
+table, and `conformance/messages.json`, every message Planchette's own host
+sends an interface during it. Play the script through your host and compare: if
+the messages differ, an interface will behave differently there than in
+Planchette.
+
+Each step has a time `at`, in milliseconds on the host's clock (`firstSeen`,
+`lastSeen`, `t` and velocities come from it), and one of:
+
+| `do` | Meaning |
+| ---- | ------- |
+| `hello` | The interface says `hello` (the second one is a reload). |
+| `frame` | An animation frame: the host sends `state` if anything changed or is down. |
+| `puck` | The tracker reports session `session` as logical marker `markerId` at `x`, `y`, `angle`: placed if the session is new, moved if not. |
+| `unpuck` | Session `session` is gone (it may be one the host never saw). |
+| `touch` / `untouch` | The same for a finger (a TUIO cursor, radius 9 mm). |
+
+The surface is the scenario's `surface`. `src/host/conformance.ts` is how
+Planchette plays it; `npm test` fails if `messages.json` no longer matches.
+Compare numbers with a small tolerance: they are computed the same way, but a
+host in another language may round differently.
+
 ## Solo mode
 
 If the SDK finds itself at the top level rather than in an iframe, it starts a

@@ -124,6 +124,17 @@ export class AppFrame {
     this.post({ __table: PROTOCOL_VERSION, type: 'state', state: this.snapshot() })
   }
 
+  /**
+   * Once per animation frame. Streams state continuously while anything is on the
+   * surface, the way a real tracker does, so apps that poll state() never see a
+   * stale frame; otherwise only when something changed. Returns whether it did.
+   */
+  tick(): boolean {
+    const changed = this.model.consumeDirty()
+    if (changed || this.model.hasContacts()) this.sendState()
+    return changed
+  }
+
   sendEvent(name: TableEventName, data: Puck | Touch): void {
     if (name === 'touchstart' && this.holding) {
       this.held.add(data.id)
