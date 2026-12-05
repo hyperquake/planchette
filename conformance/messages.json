@@ -1,0 +1,1054 @@
+[
+  {
+    "__table": 1,
+    "type": "config",
+    "surface": {
+      "id": "conformance",
+      "label": "Conformance table",
+      "widthPx": 3840,
+      "heightPx": 2160,
+      "widthMm": 1439,
+      "heightMm": 809.4375,
+      "pxPerMm": 2.6685198054204307,
+      "puckDiameterMm": 60
+    },
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 7,
+      "pucks": [],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckadd",
+    "data": {
+      "id": 2,
+      "markerId": 1,
+      "x": 0.1,
+      "y": 0.1,
+      "angle": 0,
+      "vx": 0,
+      "vy": 0,
+      "vAngle": 0,
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "mmX": 143.9,
+      "mmY": 80.94375000000001
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 16,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "config",
+    "surface": {
+      "id": "conformance",
+      "label": "Conformance table",
+      "widthPx": 3840,
+      "heightPx": 2160,
+      "widthMm": 1439,
+      "heightMm": 809.4375,
+      "pxPerMm": 2.6685198054204307,
+      "puckDiameterMm": 60
+    },
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 20,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckadd",
+    "data": {
+      "id": 2,
+      "markerId": 1,
+      "x": 0.1,
+      "y": 0.1,
+      "angle": 0,
+      "vx": 0,
+      "vy": 0,
+      "vAngle": 0,
+      "firstSeen": 10,
+      "lastSeen": 10,
+      "mmX": 143.9,
+      "mmY": 80.94375000000001
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 33,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 40,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckadd",
+    "data": {
+      "id": 3,
+      "markerId": 3,
+      "x": 0.25,
+      "y": 0.75,
+      "angle": 0.5,
+      "vx": 0,
+      "vy": 0,
+      "vAngle": 0,
+      "firstSeen": 50,
+      "lastSeen": 50,
+      "mmX": 359.75,
+      "mmY": 607.078125
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 50,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.25,
+          "y": 0.75,
+          "angle": 0.5,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 50,
+          "lastSeen": 50,
+          "mmX": 359.75,
+          "mmY": 607.078125
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckmove",
+    "data": {
+      "id": 3,
+      "markerId": 3,
+      "x": 0.27,
+      "y": 0.74,
+      "angle": 0.5999999999999996,
+      "vx": 0.5000000000000004,
+      "vy": -0.2500000000000002,
+      "vAngle": 2.499999999999991,
+      "firstSeen": 50,
+      "lastSeen": 66,
+      "mmX": 388.53000000000003,
+      "mmY": 598.98375
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 66,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.27,
+          "y": 0.74,
+          "angle": 0.5999999999999996,
+          "vx": 0.5000000000000004,
+          "vy": -0.2500000000000002,
+          "vAngle": 2.499999999999991,
+          "firstSeen": 50,
+          "lastSeen": 66,
+          "mmX": 388.53000000000003,
+          "mmY": 598.98375
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckmove",
+    "data": {
+      "id": 3,
+      "markerId": 3,
+      "x": 0.3,
+      "y": 0.72,
+      "angle": 6.199999999999999,
+      "vx": 1.005882352941176,
+      "vy": -0.6205882352941181,
+      "vAngle": -14.574948404225571,
+      "firstSeen": 50,
+      "lastSeen": 83,
+      "mmX": 431.7,
+      "mmY": 582.795
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckmove",
+    "data": {
+      "id": 3,
+      "markerId": 3,
+      "x": 0.3,
+      "y": 0.72,
+      "angle": 6.25,
+      "vx": 0.6035294117647056,
+      "vy": -0.3723529411764709,
+      "vAngle": 11.25503095746494,
+      "firstSeen": 50,
+      "lastSeen": 83,
+      "mmX": 431.7,
+      "mmY": 582.795
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 83,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.3,
+          "y": 0.72,
+          "angle": 6.25,
+          "vx": 0.6035294117647056,
+          "vy": -0.3723529411764709,
+          "vAngle": 11.25503095746494,
+          "firstSeen": 50,
+          "lastSeen": 83,
+          "mmX": 431.7,
+          "mmY": 582.795
+        }
+      ],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "touchstart",
+    "data": {
+      "id": 4,
+      "x": 0.02,
+      "y": 0.5,
+      "mmX": 28.78,
+      "mmY": 404.71875,
+      "radiusMm": 9,
+      "edge": "w",
+      "firstSeen": 90,
+      "lastSeen": 90
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 100,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 0.1,
+          "y": 0.1,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 10,
+          "lastSeen": 10,
+          "mmX": 143.9,
+          "mmY": 80.94375000000001
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.3,
+          "y": 0.72,
+          "angle": 6.25,
+          "vx": 0.6035294117647056,
+          "vy": -0.3723529411764709,
+          "vAngle": 11.25503095746494,
+          "firstSeen": 50,
+          "lastSeen": 83,
+          "mmX": 431.7,
+          "mmY": 582.795
+        }
+      ],
+      "touches": [
+        {
+          "id": 4,
+          "x": 0.02,
+          "y": 0.5,
+          "mmX": 28.78,
+          "mmY": 404.71875,
+          "radiusMm": 9,
+          "edge": "w",
+          "firstSeen": 90,
+          "lastSeen": 90
+        }
+      ]
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "touchmove",
+    "data": {
+      "id": 4,
+      "x": 0.05,
+      "y": 0.52,
+      "mmX": 71.95,
+      "mmY": 420.9075,
+      "radiusMm": 9,
+      "edge": "w",
+      "firstSeen": 90,
+      "lastSeen": 110
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckmove",
+    "data": {
+      "id": 2,
+      "markerId": 1,
+      "x": 1,
+      "y": 0,
+      "angle": 5.883185307179586,
+      "vx": 3.6,
+      "vy": -0.4,
+      "vAngle": -1.6000000000000014,
+      "firstSeen": 10,
+      "lastSeen": 110,
+      "mmX": 1439,
+      "mmY": 0
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 116,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 1,
+          "y": 0,
+          "angle": 5.883185307179586,
+          "vx": 3.6,
+          "vy": -0.4,
+          "vAngle": -1.6000000000000014,
+          "firstSeen": 10,
+          "lastSeen": 110,
+          "mmX": 1439,
+          "mmY": 0
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.3,
+          "y": 0.72,
+          "angle": 6.25,
+          "vx": 0.6035294117647056,
+          "vy": -0.3723529411764709,
+          "vAngle": 11.25503095746494,
+          "firstSeen": 50,
+          "lastSeen": 83,
+          "mmX": 431.7,
+          "mmY": 582.795
+        }
+      ],
+      "touches": [
+        {
+          "id": 4,
+          "x": 0.05,
+          "y": 0.52,
+          "mmX": 71.95,
+          "mmY": 420.9075,
+          "radiusMm": 9,
+          "edge": "w",
+          "firstSeen": 90,
+          "lastSeen": 110
+        }
+      ]
+    }
+  },
+  {
+    "__table": 1,
+    "type": "config",
+    "surface": {
+      "id": "conformance",
+      "label": "Conformance table",
+      "widthPx": 3840,
+      "heightPx": 2160,
+      "widthMm": 1439,
+      "heightMm": 809.4375,
+      "pxPerMm": 2.6685198054204307,
+      "puckDiameterMm": 60
+    },
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 120,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 1,
+          "y": 0,
+          "angle": 5.883185307179586,
+          "vx": 3.6,
+          "vy": -0.4,
+          "vAngle": -1.6000000000000014,
+          "firstSeen": 10,
+          "lastSeen": 110,
+          "mmX": 1439,
+          "mmY": 0
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.3,
+          "y": 0.72,
+          "angle": 6.25,
+          "vx": 0.6035294117647056,
+          "vy": -0.3723529411764709,
+          "vAngle": 11.25503095746494,
+          "firstSeen": 50,
+          "lastSeen": 83,
+          "mmX": 431.7,
+          "mmY": 582.795
+        }
+      ],
+      "touches": [
+        {
+          "id": 4,
+          "x": 0.05,
+          "y": 0.52,
+          "mmX": 71.95,
+          "mmY": 420.9075,
+          "radiusMm": 9,
+          "edge": "w",
+          "firstSeen": 90,
+          "lastSeen": 110
+        }
+      ]
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckadd",
+    "data": {
+      "id": 2,
+      "markerId": 1,
+      "x": 1,
+      "y": 0,
+      "angle": 5.883185307179586,
+      "vx": 3.6,
+      "vy": -0.4,
+      "vAngle": -1.6000000000000014,
+      "firstSeen": 10,
+      "lastSeen": 110,
+      "mmX": 1439,
+      "mmY": 0
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckadd",
+    "data": {
+      "id": 3,
+      "markerId": 3,
+      "x": 0.3,
+      "y": 0.72,
+      "angle": 6.25,
+      "vx": 0.6035294117647056,
+      "vy": -0.3723529411764709,
+      "vAngle": 11.25503095746494,
+      "firstSeen": 50,
+      "lastSeen": 83,
+      "mmX": 431.7,
+      "mmY": 582.795
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "touchstart",
+    "data": {
+      "id": 4,
+      "x": 0.05,
+      "y": 0.52,
+      "mmX": 71.95,
+      "mmY": 420.9075,
+      "radiusMm": 9,
+      "edge": "w",
+      "firstSeen": 90,
+      "lastSeen": 110
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 133,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 1,
+          "y": 0,
+          "angle": 5.883185307179586,
+          "vx": 3.6,
+          "vy": -0.4,
+          "vAngle": -1.6000000000000014,
+          "firstSeen": 10,
+          "lastSeen": 110,
+          "mmX": 1439,
+          "mmY": 0
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.3,
+          "y": 0.72,
+          "angle": 6.25,
+          "vx": 0.6035294117647056,
+          "vy": -0.3723529411764709,
+          "vAngle": 11.25503095746494,
+          "firstSeen": 50,
+          "lastSeen": 83,
+          "mmX": 431.7,
+          "mmY": 582.795
+        }
+      ],
+      "touches": [
+        {
+          "id": 4,
+          "x": 0.05,
+          "y": 0.52,
+          "mmX": 71.95,
+          "mmY": 420.9075,
+          "radiusMm": 9,
+          "edge": "w",
+          "firstSeen": 90,
+          "lastSeen": 110
+        }
+      ]
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "touchstart",
+    "data": {
+      "id": 5,
+      "x": 0.6,
+      "y": 0.98,
+      "mmX": 863.4,
+      "mmY": 793.24875,
+      "radiusMm": 9,
+      "edge": "s",
+      "firstSeen": 140,
+      "lastSeen": 140
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "touchend",
+    "data": {
+      "id": 4,
+      "x": 0.05,
+      "y": 0.52,
+      "mmX": 71.95,
+      "mmY": 420.9075,
+      "radiusMm": 9,
+      "edge": "w",
+      "firstSeen": 90,
+      "lastSeen": 110
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 150,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 1,
+          "y": 0,
+          "angle": 5.883185307179586,
+          "vx": 3.6,
+          "vy": -0.4,
+          "vAngle": -1.6000000000000014,
+          "firstSeen": 10,
+          "lastSeen": 110,
+          "mmX": 1439,
+          "mmY": 0
+        },
+        {
+          "id": 3,
+          "markerId": 3,
+          "x": 0.3,
+          "y": 0.72,
+          "angle": 6.25,
+          "vx": 0.6035294117647056,
+          "vy": -0.3723529411764709,
+          "vAngle": 11.25503095746494,
+          "firstSeen": 50,
+          "lastSeen": 83,
+          "mmX": 431.7,
+          "mmY": 582.795
+        }
+      ],
+      "touches": [
+        {
+          "id": 5,
+          "x": 0.6,
+          "y": 0.98,
+          "mmX": 863.4,
+          "mmY": 793.24875,
+          "radiusMm": 9,
+          "edge": "s",
+          "firstSeen": 140,
+          "lastSeen": 140
+        }
+      ]
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckremove",
+    "data": {
+      "id": 3,
+      "markerId": 3,
+      "x": 0.3,
+      "y": 0.72,
+      "angle": 6.25,
+      "vx": 0.6035294117647056,
+      "vy": -0.3723529411764709,
+      "vAngle": 11.25503095746494,
+      "firstSeen": 50,
+      "lastSeen": 83,
+      "mmX": 431.7,
+      "mmY": 582.795
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 166,
+      "pucks": [
+        {
+          "id": 2,
+          "markerId": 1,
+          "x": 1,
+          "y": 0,
+          "angle": 5.883185307179586,
+          "vx": 3.6,
+          "vy": -0.4,
+          "vAngle": -1.6000000000000014,
+          "firstSeen": 10,
+          "lastSeen": 110,
+          "mmX": 1439,
+          "mmY": 0
+        }
+      ],
+      "touches": [
+        {
+          "id": 5,
+          "x": 0.6,
+          "y": 0.98,
+          "mmX": 863.4,
+          "mmY": 793.24875,
+          "radiusMm": 9,
+          "edge": "s",
+          "firstSeen": 140,
+          "lastSeen": 140
+        }
+      ]
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "touchend",
+    "data": {
+      "id": 5,
+      "x": 0.6,
+      "y": 0.98,
+      "mmX": 863.4,
+      "mmY": 793.24875,
+      "radiusMm": 9,
+      "edge": "s",
+      "firstSeen": 140,
+      "lastSeen": 140
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckremove",
+    "data": {
+      "id": 2,
+      "markerId": 1,
+      "x": 1,
+      "y": 0,
+      "angle": 5.883185307179586,
+      "vx": 3.6,
+      "vy": -0.4,
+      "vAngle": -1.6000000000000014,
+      "firstSeen": 10,
+      "lastSeen": 110,
+      "mmX": 1439,
+      "mmY": 0
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 183,
+      "pucks": [],
+      "touches": []
+    }
+  },
+  {
+    "__table": 1,
+    "type": "event",
+    "name": "puckadd",
+    "data": {
+      "id": 6,
+      "markerId": 3,
+      "x": 0.5,
+      "y": 0.5,
+      "angle": 0,
+      "vx": 0,
+      "vy": 0,
+      "vAngle": 0,
+      "firstSeen": 210,
+      "lastSeen": 210,
+      "mmX": 719.5,
+      "mmY": 404.71875
+    }
+  },
+  {
+    "__table": 1,
+    "type": "state",
+    "state": {
+      "surface": {
+        "id": "conformance",
+        "label": "Conformance table",
+        "widthPx": 3840,
+        "heightPx": 2160,
+        "widthMm": 1439,
+        "heightMm": 809.4375,
+        "pxPerMm": 2.6685198054204307,
+        "puckDiameterMm": 60
+      },
+      "t": 216,
+      "pucks": [
+        {
+          "id": 6,
+          "markerId": 3,
+          "x": 0.5,
+          "y": 0.5,
+          "angle": 0,
+          "vx": 0,
+          "vy": 0,
+          "vAngle": 0,
+          "firstSeen": 210,
+          "lastSeen": 210,
+          "mmX": 719.5,
+          "mmY": 404.71875
+        }
+      ],
+      "touches": []
+    }
+  }
+]

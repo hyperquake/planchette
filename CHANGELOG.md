@@ -23,6 +23,10 @@ from one version to the next.
 - The protocol gains `content`, `send` and `host` messages. Unknown message types
   were already ignored both ways, so older interfaces and older hosts keep
   working, and the version marker stays `1`.
+- The SDK package carries a host conformance check: a scripted session on a
+  table and every message Planchette's host sends for it
+  (`@planchette/sdk/conformance/`), so another host can confirm it behaves the
+  same. See "Host conformance" in `docs/PROTOCOL.md`.
 
 ### Changed
 

@@ -663,10 +663,7 @@ function applyInspector(): void {
 }
 
 function tick(now: number): void {
-  const changed = model.consumeDirty()
-  // Stream continuously while anything is on the surface, the way a real
-  // tracker does, so apps that poll state() never see a stale frame.
-  if (changed || model.hasContacts()) frame.sendState()
+  const changed = frame.tick()
   if (changed) {
     if (!PRESENT || document.body.classList.contains('calibrating')) overlay.render()
     pendingPersist = true

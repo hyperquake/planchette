@@ -1,0 +1,218 @@
+{
+  "description": "Pucks and TUIO touches placed, moved (with velocities and an angle across 2π), clamped, removed; an unknown session removed; a puck that came and went before the first hello; frames with and without contacts; a hello on an empty table, a repeated hello with a puck down, and a reload with a puck and a touch down; a session that returns after removal.",
+  "surface": {
+    "id": "conformance",
+    "label": "Conformance table",
+    "widthPx": 3840,
+    "heightPx": 2160,
+    "widthMm": 1439,
+    "heightMm": 809.4375,
+    "pxPerMm": 2.6685198054204307,
+    "puckDiameterMm": 60
+  },
+  "steps": [
+    {
+      "at": 0,
+      "do": "frame"
+    },
+    {
+      "at": 2,
+      "do": "puck",
+      "session": 3,
+      "markerId": 2,
+      "x": 0.4,
+      "y": 0.4,
+      "angle": 1
+    },
+    {
+      "at": 4,
+      "do": "unpuck",
+      "session": 3
+    },
+    {
+      "at": 6,
+      "do": "frame"
+    },
+    {
+      "at": 7,
+      "do": "hello"
+    },
+    {
+      "at": 8,
+      "do": "frame"
+    },
+    {
+      "at": 10,
+      "do": "puck",
+      "session": 5,
+      "markerId": 1,
+      "x": 0.1,
+      "y": 0.1,
+      "angle": 0
+    },
+    {
+      "at": 16,
+      "do": "frame"
+    },
+    {
+      "at": 20,
+      "do": "hello"
+    },
+    {
+      "at": 33,
+      "do": "frame"
+    },
+    {
+      "at": 40,
+      "do": "frame"
+    },
+    {
+      "at": 50,
+      "do": "puck",
+      "session": 7,
+      "markerId": 3,
+      "x": 0.25,
+      "y": 0.75,
+      "angle": 0.5
+    },
+    {
+      "at": 50,
+      "do": "frame"
+    },
+    {
+      "at": 66,
+      "do": "puck",
+      "session": 7,
+      "markerId": 3,
+      "x": 0.27,
+      "y": 0.74,
+      "angle": 0.6
+    },
+    {
+      "at": 66,
+      "do": "frame"
+    },
+    {
+      "at": 83,
+      "do": "puck",
+      "session": 7,
+      "markerId": 3,
+      "x": 0.3,
+      "y": 0.72,
+      "angle": 6.2
+    },
+    {
+      "at": 83,
+      "do": "puck",
+      "session": 7,
+      "markerId": 3,
+      "x": 0.3,
+      "y": 0.72,
+      "angle": 6.25
+    },
+    {
+      "at": 83,
+      "do": "frame"
+    },
+    {
+      "at": 90,
+      "do": "touch",
+      "session": 11,
+      "x": 0.02,
+      "y": 0.5
+    },
+    {
+      "at": 100,
+      "do": "frame"
+    },
+    {
+      "at": 110,
+      "do": "touch",
+      "session": 11,
+      "x": 0.05,
+      "y": 0.52
+    },
+    {
+      "at": 110,
+      "do": "puck",
+      "session": 5,
+      "markerId": 1,
+      "x": 1.2,
+      "y": -0.1,
+      "angle": -0.4
+    },
+    {
+      "at": 116,
+      "do": "frame"
+    },
+    {
+      "at": 120,
+      "do": "hello"
+    },
+    {
+      "at": 133,
+      "do": "frame"
+    },
+    {
+      "at": 140,
+      "do": "touch",
+      "session": 12,
+      "x": 0.6,
+      "y": 0.98
+    },
+    {
+      "at": 150,
+      "do": "untouch",
+      "session": 11
+    },
+    {
+      "at": 150,
+      "do": "frame"
+    },
+    {
+      "at": 160,
+      "do": "unpuck",
+      "session": 7
+    },
+    {
+      "at": 160,
+      "do": "unpuck",
+      "session": 99
+    },
+    {
+      "at": 166,
+      "do": "frame"
+    },
+    {
+      "at": 170,
+      "do": "untouch",
+      "session": 12
+    },
+    {
+      "at": 170,
+      "do": "unpuck",
+      "session": 5
+    },
+    {
+      "at": 183,
+      "do": "frame"
+    },
+    {
+      "at": 200,
+      "do": "frame"
+    },
+    {
+      "at": 210,
+      "do": "puck",
+      "session": 7,
+      "markerId": 3,
+      "x": 0.5,
+      "y": 0.5,
+      "angle": 0
+    },
+    {
+      "at": 216,
+      "do": "frame"
+    }
+  ]
+}
