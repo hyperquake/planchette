@@ -204,7 +204,29 @@ function seedDir() {
   return app.isPackaged ? path.join(process.resourcesPath, 'workspace-seed') : path.join(HERE, '..', 'workspace-seed')
 }
 
+/**
+ * A workspace can also be one interface's own folder, opened directly: a folder with
+ * an index.html at its top, such as an exhibit repository's sketch/. Then it is the
+ * only interface, named after the folder, and nothing is seeded or upgraded in it,
+ * because the folder belongs to something else (invariant 9 only ever writes into
+ * folders Planchette made).
+ */
+function singleInterface() {
+  return fs.existsSync(path.join(workspace, 'index.html'))
+}
+
+function singleId() {
+  return path.basename(path.resolve(workspace)) || 'interface'
+}
+
+/** The folder an interface id is served from, or null. */
+function appDir(appId) {
+  if (singleInterface()) return appId === singleId() ? path.resolve(workspace) : null
+  return safeJoin(workspace, appId)
+}
+
 async function listApps() {
+  if (singleInterface()) return [singleId()]
   try {
     const entries = await fsp.readdir(workspace, { withFileTypes: true })
     const found = []
@@ -226,6 +248,7 @@ const upgradeReports = new Map()
 
 async function ensureWorkspace() {
   await fsp.mkdir(workspace, { recursive: true })
+  if (singleInterface()) return
   const seed = seedDir()
   if (!fs.existsSync(seed)) {
     console.error(`[planchette] no workspace seed at ${seed}; run npm run build:seed`)
@@ -496,7 +519,8 @@ function registerProtocol() {
     const match = /^\/workspace\/([^/]+)(?:\/(.*))?$/.exec(pathname)
     if (match) {
       const [, appId, rest] = match
-      const file = safeJoin(workspace, appId, rest || 'index.html')
+      const dir = appDir(appId)
+      const file = dir && safeJoin(dir, rest || 'index.html')
       if (!file) return notFound()
       return file.toLowerCase().endsWith('.html') ? serveAppHtml(file, NO_STORE) : serveFile(file, request, NO_STORE)
     }
@@ -543,7 +567,9 @@ function watchWorkspace() {
     }
     watcher = fs.watch(target, { recursive: true }, (_event, filename) => {
       if (filename) {
-        const [first, ...rest] = String(filename).split(path.sep)
+        // In a one-interface workspace every path is inside that interface.
+        const parts = String(filename).split(path.sep)
+        const [first, ...rest] = singleInterface() ? [singleId(), ...parts] : parts
         lastApp = first || null
         if (lastApp && files.get(lastApp) !== null) {
           if (!files.has(lastApp)) files.set(lastApp, new Set())
@@ -698,13 +724,13 @@ function registerIpc() {
   })
 
   ipcMain.handle('workspace:reveal', async (_e, appId) => {
-    const target = appId ? safeJoin(workspace, appId) : workspace
+    const target = appId ? appDir(appId) : workspace
     if (target) await shell.openPath(target)
   })
 
   ipcMain.handle('workspace:choose', async () => {
     const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, {
-      title: 'Choose a workspace folder',
+      title: 'Choose a workspace folder, or one interface’s folder',
       properties: ['openDirectory', 'createDirectory'],
       defaultPath: workspace,
     })
@@ -713,6 +739,9 @@ function registerIpc() {
   })
 
   ipcMain.handle('interface:create', async (_e, rawName) => {
+    if (singleInterface()) {
+      throw new Error('This folder is one interface. Open a workspace folder to create another.')
+    }
     const id = slugify(rawName)
     if (!id) throw new Error('Use letters and numbers for the name.')
     const dest = safeJoin(workspace, id)

@@ -27,6 +27,10 @@ from one version to the next.
   table and every message Planchette's host sends for it
   (`@planchette/sdk/conformance/`), so another host can confirm it behaves the
   same. See "Host conformance" in `docs/PROTOCOL.md`.
+- A folder with an `index.html` at its top opens as a workspace of one
+  interface (**File > Add Workspace…**): the app runs and watches it where it is
+  and seeds nothing into it, so a designer can work in a project repository's
+  `sketch/` folder directly.
 
 ### Changed
 
