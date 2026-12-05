@@ -10,6 +10,15 @@ from one version to the next.
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.2.0-beta.5] - 2026-12-05
+
+A fifth beta of 0.2.0. Interfaces can read their content with `table.content()`
+and trade named moments with whatever runs the table; other hosts get a
+conformance check; and one interface's own folder opens as a workspace.
+Published as a pre-release.
+
 ### Added
 
 - `table.content(path)` reads an interface's own content file, and
@@ -210,7 +219,8 @@ First release.
 - Four surface presets, an inspector showing raw wire values, and puck
   arrangements that survive a reload.
 
-[Unreleased]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.4...HEAD
+[Unreleased]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.5...HEAD
+[0.2.0-beta.5]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.4...v0.2.0-beta.5
 [0.2.0-beta.4]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.3...v0.2.0-beta.4
 [0.2.0-beta.3]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.2...v0.2.0-beta.3
 [0.2.0-beta.2]: https://github.com/hyperquake/planchette/compare/v0.2.0-beta.1...v0.2.0-beta.2
