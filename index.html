@@ -125,6 +125,11 @@
   .log-tools { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
   .log-tools input[type=text] { flex: 1; min-width: 0; }
   .log-tools label { font-size: 11px; color: var(--dim); display: flex; align-items: center; gap: 3px; }
+  #host-log { height: 90px; overflow-y: auto; overflow-x: hidden; background: #101215; border: 1px solid var(--line);
+    border-radius: 5px; padding: 4px; font-family: var(--mono); font-size: 10.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .log-row.log-host { color: var(--accent); }
+  .log-row.log-send { color: #d9a7ff; }
+  .log-row.log-error { color: #ff7b72; }
   .ws-row { display: flex; gap: 5px; margin-top: 6px; }
   /* display:flex above outranks the user agent's [hidden] rule, so without this
      the naming row is always visible. */
@@ -339,6 +344,15 @@
         <button id="log-clear">clear</button>
       </div>
       <div id="log"></div>
+    </section>
+    <section>
+      <h2>Host events</h2>
+      <div class="log-tools">
+        <input id="host-name" type="text" placeholder="reset" spellcheck="false" aria-label="event name">
+        <input id="host-data" type="text" placeholder="data, as JSON" spellcheck="false" aria-label="event data as JSON">
+        <button id="host-fire">send</button>
+      </div>
+      <div id="host-log"></div>
     </section>
     <section>
       <h2>Input</h2>

@@ -9,7 +9,15 @@
  *  2. Loading real content. The collections come from a local content.json and
  *     the plates are real image files in content/images/. An interface folder is
  *     an ordinary static site: it can reference any local file it likes at any
- *     depth, and remote URLs over https as well.
+ *     depth, and remote URLs over https as well. Reading content.json through
+ *     table.content() rather than fetch() means a newer version can arrive
+ *     while the interface runs (save the file in the desktop app and watch),
+ *     without a reload that would close everyone's menus.
+ *
+ * It also listens for one moment from whatever runs the table, `reset` (clear
+ * the stage), and tells it one, `plate` (which plate is showing). Neither is
+ * needed: without a host that uses them, nothing happens. Try both from the
+ * inspector's Host events panel.
  *
  * One deliberate multi-user decision worth arguing about: the centre of the
  * table is a single shared stage, not one panel per puck. That is a real
@@ -59,17 +67,32 @@ function showPlate(item, markerId) {
   plate.style.animation = 'none'
   void plate.offsetWidth
   plate.style.animation = ''
+  table.send('plate', { id: item.id, markerId })
+}
+
+function clearStage() {
+  plate.classList.remove('shown')
+  stageEmpty.style.display = ''
+}
+
+function showStatus(content, surface) {
+  const plates = content.collections.reduce((n, c) => n + c.plates.length, 0)
+  statusEl.textContent = `${surface.label}  ·  ${content.collections.length} collections, ${plates} plates  ·  ${surface.pxPerMm.toFixed(2)} px/mm`
 }
 
 table.ready(async ({ surface }) => {
-  // A plain fetch of a local file. Nothing about this is special to the table.
-  const content = await fetch('./content/content.json').then((r) => r.json())
+  // Your own file, read the usual way. Newer versions arrive below.
+  const content = await table.content('content/content.json')
   preload(content)
 
   menu = new RadialMenu(document.getElementById('menus'), content, showPlate)
+  showStatus(content, surface)
 
-  const plates = content.collections.reduce((n, c) => n + c.plates.length, 0)
-  statusEl.textContent = `${surface.label}  ·  ${content.collections.length} collections, ${plates} plates  ·  ${surface.pxPerMm.toFixed(2)} px/mm`
+  table.on('content', ({ data }) => {
+    preload(data)
+    menu.setContent(data)
+    showStatus(data, table.surface)
+  })
 
   requestAnimationFrame(function loop(now) {
     const { pucks } = table.state()
@@ -95,6 +118,9 @@ table.on('touchstart', (t) => {
   const puck = table.nearestPuck(t.mmX, t.mmY, CLAIM_MM)
   if (puck) menu.handleTouch(t, puck)
 })
+
+// Whatever runs the table says start over, e.g. between visitors.
+table.on('host:reset', clearStage)
 
 table.on('puckremove', () => {
   // Leave the stage alone. Someone lifting their puck should not blank the

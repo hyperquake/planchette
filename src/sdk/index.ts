@@ -16,16 +16,43 @@
  *   Push, for DOM UI that reacts to discrete moments:
  *     table.on('puckadd', p => openPanelFor(p.markerId))
  *
+ * And two things from whatever runs the table, which any host may or may not
+ * provide, so an interface works without them:
+ *     const atlas = await table.content('content/content.json')   your own file,
+ *     table.on('content', ({ path, data }) => rebuild(data))       and newer versions
+ *     table.on('host:reset', () => backToStart())                  named moments in,
+ *     table.send('share', { plate: 'lattice' })                    and out
+ *
  * The same code runs against the simulator, against a standalone browser window
  * (solo mode), and later against real hardware, because only the transport
  * changes.
  */
 
-import { connect, REFERENCE_PX_PER_MM, SDK_VERSION } from './transport'
-import type { Puck, SurfaceInfo, TableEventMap, TableEventName, TableState, Touch } from './types'
+import { connect, postToHost, REFERENCE_PX_PER_MM, SDK_VERSION } from './transport'
+import {
+  type ContentUpdate,
+  PROTOCOL_VERSION,
+  type Puck,
+  type SurfaceInfo,
+  type TableEventMap,
+  type TableEventName,
+  type TableState,
+  type Touch,
+} from './types'
 import { angleDelta, applyCssVars, DEG, nearestEdge, wrapAngle } from './units'
 
-export type { Puck, SurfaceInfo, TableState, Touch, TableEventName } from './types'
+export type { ContentUpdate, Puck, SurfaceInfo, TableState, Touch, TableEventName } from './types'
+
+/**
+ * Everything table.on() can listen for: the table's own events, `content` when
+ * the host has a newer version of a file read with table.content(), and
+ * `host:<name>` for a named moment from whatever runs the table.
+ */
+export type AnyEventMap = TableEventMap & { content: ContentUpdate } & { [K in `host:${string}`]: unknown }
+export type AnyEventName = keyof AnyEventMap
+
+/** The file table.content() reads when not told otherwise. */
+export const DEFAULT_CONTENT_PATH = 'content/content.json'
 
 const FALLBACK_SURFACE: SurfaceInfo = {
   id: 'pending',
@@ -49,7 +76,28 @@ let state: TableState = EMPTY
 let connected = false
 let readyFired = false
 const readyCbs: Array<(ctx: { surface: SurfaceInfo }) => void> = []
-const handlers = new Map<TableEventName, Set<(data: never) => void>>()
+const handlers = new Map<string, Set<(data: never) => void>>()
+/** Each content file's pending or settled read, by normalized path. */
+const contentReads = new Map<string, Promise<unknown>>()
+/** The newest version a host pushed, which beats a fetch still in flight. */
+const contentPushed = new Map<string, unknown>()
+
+function dispatch(name: string, data: unknown): void {
+  const set = handlers.get(name)
+  if (!set) return
+  for (const fn of [...set]) safely(() => (fn as (d: unknown) => void)(data))
+}
+
+/** "./content/a.json" -> "content/a.json". Refuses anything outside the interface's folder. */
+function contentPath(path: string): string {
+  const p = String(path).replace(/^(\.\/)+/, '')
+  if (!p || /^[a-z][a-z0-9+.-]*:/i.test(p) || p.startsWith('/') || p.split('/').includes('..')) {
+    throw new TypeError(
+      `table.content: "${path}" must be a path inside the interface's folder, like "content/content.json"`,
+    )
+  }
+  return p
+}
 
 /**
  * Freeze what we hand out so that a designer mutating a puck by accident fails
@@ -86,9 +134,17 @@ const isSolo = connect({
     // against the previous frame, which fails intermittently and is miserable to
     // debug.
     fold(name, data)
-    const set = handlers.get(name)
-    if (!set) return
-    for (const fn of [...set]) safely(() => (fn as (d: unknown) => void)(data))
+    dispatch(name, data)
+  },
+  content(path, data) {
+    // Only files this interface asked for: a host cannot hand it things it never read.
+    if (!contentReads.has(path)) return
+    contentPushed.set(path, data)
+    contentReads.set(path, Promise.resolve(data))
+    dispatch('content', Object.freeze({ path, data }))
+  },
+  host(name, data) {
+    dispatch(`host:${name}`, data)
   },
 })
 
@@ -154,15 +210,53 @@ export const table = {
   },
 
   /** Subscribe to a discrete event. Returns an unsubscribe function. */
-  on<K extends TableEventName>(name: K, fn: (data: TableEventMap[K]) => void): () => void {
+  on<K extends AnyEventName>(name: K, fn: (data: AnyEventMap[K]) => void): () => void {
     let set = handlers.get(name)
     if (!set) handlers.set(name, (set = new Set()))
     set.add(fn as (data: never) => void)
     return () => void set!.delete(fn as (data: never) => void)
   },
 
-  off<K extends TableEventName>(name: K, fn: (data: TableEventMap[K]) => void): void {
+  off<K extends AnyEventName>(name: K, fn: (data: AnyEventMap[K]) => void): void {
     handlers.get(name)?.delete(fn as (data: never) => void)
+  },
+
+  /**
+   * Your own content file, parsed as JSON: a path inside the interface's folder,
+   * resolved against the page. Read the usual way, so it works in solo mode and
+   * on any host. The host is also told you read it, and one that can will send
+   * newer versions to table.on('content'); later calls resolve to the newest.
+   */
+  content(path: string = DEFAULT_CONTENT_PATH): Promise<unknown> {
+    const p = contentPath(path)
+    let read = contentReads.get(p)
+    if (!read) {
+      postToHost({ __table: PROTOCOL_VERSION, type: 'content', path: p })
+      read = fetch(new URL(p, document.baseURI))
+        .then((r) => {
+          if (!r.ok) throw new Error(`table.content: ${p} answered ${r.status}`)
+          return r.json() as Promise<unknown>
+        })
+        .then((data) => (contentPushed.has(p) ? contentPushed.get(p) : data))
+      contentReads.set(p, read)
+      // A failed read is not remembered, so calling again retries.
+      read.catch(() => {
+        if (contentReads.get(p) === read) contentReads.delete(p)
+      })
+    }
+    return read
+  },
+
+  /**
+   * Tell whatever runs the table that something happened, e.g.
+   * table.send('share', { plate: 'lattice' }). `data` must survive
+   * structured cloning (plain objects, arrays, strings, numbers). A host that
+   * does not listen ignores it; in solo mode it is logged to the console.
+   */
+  send(name: string, data: unknown = null): void {
+    if (typeof name !== 'string' || !name) throw new TypeError('table.send: name must be a non-empty string')
+    if (isSolo) console.info('[table] send', name, data)
+    else postToHost({ __table: PROTOCOL_VERSION, type: 'send', name, data })
   },
 
   /** Millimetres to pixels. The unit you should be designing in. */

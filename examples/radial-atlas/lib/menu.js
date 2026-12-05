@@ -43,6 +43,19 @@ export class RadialMenu {
     this.menus = new Map()
   }
 
+  /**
+   * New content, e.g. an edited content.json. Open menus go back to their top
+   * level: a path of indices into the old collections may point anywhere now.
+   */
+  setContent(content) {
+    this.content = content
+    for (const menu of this.menus.values()) {
+      menu.path = []
+      menu.highlight = [0, 0]
+      this.rebuild(menu)
+    }
+  }
+
   /** Items shown on a given level for a given menu. */
   itemsFor(menu, level) {
     if (level === 0) return this.content.collections

@@ -44,7 +44,8 @@ export interface DesktopBridge {
   onEnroll(cb: () => void): void
   onCalibrate(cb: () => void): void
   onLatency(cb: () => void): void
-  onAppsChanged(cb: (appId: string | null) => void): void
+  /** `files`: what changed inside the interface's folder, as posix paths, or null when unknown. */
+  onAppsChanged(cb: (appId: string | null, files: string[] | null) => void): void
   onReloadApp(cb: () => void): void
   onChooseWorkspace(cb: () => void): void
   onOpenSettings(cb: () => void): void
@@ -72,7 +73,7 @@ export interface AppSource {
   list(): Promise<string[]>
   urlFor(appId: string): string
   /** Fires when files under an app change. Null means "something, unsure what". */
-  onChange(cb: (appId: string | null) => void): void
+  onChange(cb: (appId: string | null, files: string[] | null) => void): void
   /** Only present when apps live in a folder the user can edit. */
   workspace: Workspace | null
 }

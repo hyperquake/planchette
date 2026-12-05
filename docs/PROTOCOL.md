@@ -75,16 +75,34 @@ swappable. Every message carries `__table: 1` as a version marker.
 App to host:
 
 ```
-{ __table: 1, type: 'hello', sdkVersion }
+{ __table: 1, type: 'hello',   sdkVersion }      // repeated until config arrives
+{ __table: 1, type: 'content', path }            // the app read this file (table.content)
+{ __table: 1, type: 'send',    name, data }      // a named moment (table.send)
 ```
 
 Host to app:
 
 ```
-{ __table: 1, type: 'config', surface, state }   // handshake reply, carries initial state
-{ __table: 1, type: 'state',  state }            // full snapshot, once per frame
-{ __table: 1, type: 'event',  name, data }       // discrete event
+{ __table: 1, type: 'config',  surface, state }  // handshake reply, carries initial state
+{ __table: 1, type: 'state',   state }           // full snapshot, once per frame
+{ __table: 1, type: 'event',   name, data }      // discrete event
+{ __table: 1, type: 'content', path, data }      // newer version of a file the app read
+{ __table: 1, type: 'host',    name, data }      // a named moment (table.on('host:<name>'))
 ```
+
+**Unknown types are ignored, in both directions.** That is the compatibility
+rule, and it is why `content`, `send` and `host` (0.2.0-beta.5) did not change
+the version marker: an older interface on a newer host never sends them and
+ignores what it is sent, and a newer interface on an older host sends them into
+silence. A host must keep ignoring types it does not know, and an interface must
+keep working when a host never answers one.
+
+`content` paths are relative to the interface's folder, without a leading `./`
+(`content/content.json`). The app reads the file itself, so a host need not
+serve it specially; a host that can tell when it changes sends the new parsed
+JSON, and only for paths the app announced. Planchette does this for files saved
+in the workspace. `host` and `send` names are free text the host and interface
+agree on; `data` is anything that survives structured cloning.
 
 Notes on the handshake, both of which exist because of real failure modes:
 
@@ -112,7 +130,7 @@ interface. Each release attaches `planchette-sdk-<version>.tgz`, built by
 | Import | What it is | Who imports it |
 | ------ | ---------- | -------------- |
 | `@planchette/sdk` | `sdk.js`, the SDK itself. Importing it starts it: inside a frame it says `hello`, at the top level it runs solo. | Interfaces. A host ships this file to them and never imports it. |
-| `@planchette/sdk/protocol` | `PROTOCOL_VERSION` and the types on this page (`Puck`, `Touch`, `SurfaceInfo`, `TableState`, `HostMessage`, `AppMessage`), with no side effects. | Hosts. |
+| `@planchette/sdk/protocol` | `PROTOCOL_VERSION` and the types on this page (`Puck`, `Touch`, `SurfaceInfo`, `TableState`, `HostMessage`, `AppMessage`, `ContentUpdate`), with no side effects. | Hosts. |
 | `@planchette/sdk/three.js` | Three.js as one file, the bundle the desktop app serves (MIT, `three.LICENSE`). | Interfaces, as `three`. A host ships it. |
 
 Interfaces import bare specifiers (`@planchette/sdk`, `three`), so a host must
@@ -130,6 +148,30 @@ gets what Planchette gives it. If the interface page has its own import map,
 merge into it and let the interface's entries win, as the desktop app does. The
 package is not published to npm; vendor the tarball from the release and pin its
 version.
+
+### Host conformance
+
+The package also carries `conformance/scenario.json`, a scripted session on a
+table, and `conformance/messages.json`, every message Planchette's own host
+sends an interface during it. Play the script through your host and compare: if
+the messages differ, an interface will behave differently there than in
+Planchette.
+
+Each step has a time `at`, in milliseconds on the host's clock (`firstSeen`,
+`lastSeen`, `t` and velocities come from it), and one of:
+
+| `do` | Meaning |
+| ---- | ------- |
+| `hello` | The interface says `hello` (the second one is a reload). |
+| `frame` | An animation frame: the host sends `state` if anything changed or is down. |
+| `puck` | The tracker reports session `session` as logical marker `markerId` at `x`, `y`, `angle`: placed if the session is new, moved if not. |
+| `unpuck` | Session `session` is gone (it may be one the host never saw). |
+| `touch` / `untouch` | The same for a finger (a TUIO cursor, radius 9 mm). |
+
+The surface is the scenario's `surface`. `src/host/conformance.ts` is how
+Planchette plays it; `npm test` fails if `messages.json` no longer matches.
+Compare numbers with a small tolerance: they are computed the same way, but a
+host in another language may round differently.
 
 ## Solo mode
 

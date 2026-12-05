@@ -25,6 +25,9 @@ export class Inspector {
   private tuioEl: HTMLElement
   /** Raw tracker tag for a model puck id, when it came from a real table. */
   tagFor: (id: number) => number | undefined = () => undefined
+  /** Sends the app a named moment; set by whoever owns the frame. */
+  onFireHost: (name: string, data: unknown) => void = () => {}
+  private hostLogEl: HTMLElement
 
   constructor(
     root: HTMLElement,
@@ -44,6 +47,46 @@ export class Inspector {
     })
     model.subscribe((name, data) => this.log(name, data))
     this.renderSurface()
+
+    this.hostLogEl = root.querySelector('#host-log')!
+    const nameEl = root.querySelector<HTMLInputElement>('#host-name')!
+    const dataEl = root.querySelector<HTMLInputElement>('#host-data')!
+    const fire = () => {
+      const name = nameEl.value.trim()
+      if (!name) return nameEl.focus()
+      let data: unknown = null
+      if (dataEl.value.trim()) {
+        try {
+          data = JSON.parse(dataEl.value)
+        } catch {
+          this.hostRow('log-error', 'data is not JSON: try {"plate": "lattice"} or "text"')
+          return
+        }
+      }
+      this.onFireHost(name, data)
+    }
+    root.querySelector('#host-fire')!.addEventListener('click', fire)
+    for (const el of [nameEl, dataEl]) el.addEventListener('keydown', (ev) => ev.key === 'Enter' && fire())
+  }
+
+  /** One named moment: `host` to the app, or `send` from it. */
+  logHost(dir: 'host' | 'send', name: string, data: unknown): void {
+    let json = ''
+    try {
+      json = data === null || data === undefined ? '' : ` ${JSON.stringify(data)}`
+    } catch {
+      json = ' (data JSON cannot show)'
+    }
+    this.hostRow(dir === 'host' ? 'log-host' : 'log-send', `${dir === 'host' ? 'to app  ' : 'from app'} ${name}${json}`)
+  }
+
+  private hostRow(cls: string, text: string): void {
+    const row = document.createElement('div')
+    row.className = `log-row ${cls}`
+    row.textContent = text
+    this.hostLogEl.appendChild(row)
+    while (this.hostLogEl.childElementCount > MAX_LOG_ROWS) this.hostLogEl.firstElementChild?.remove()
+    this.hostLogEl.scrollTop = this.hostLogEl.scrollHeight
   }
 
   renderSurface(): void {

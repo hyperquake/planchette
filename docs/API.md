@@ -68,6 +68,60 @@ works.
 | `touchmove` | `Touch` | A contact moved. |
 | `touchend` | `Touch` | A contact lifted. |
 
+## Content
+
+Read your own content file with `table.content()` instead of `fetch()`. It is the
+same read (the file in your interface's folder, parsed as JSON), so it works in
+solo mode and anywhere else, and it adds one thing: the host is told you read
+it, and a host that can will send newer versions while you run.
+
+```js
+table.ready(async () => {
+  const atlas = await table.content('content/content.json')   // the default path
+  build(atlas)
+  table.on('content', ({ path, data }) => build(data))         // a newer version
+})
+```
+
+| Call | What it does |
+| ---- | ------------ |
+| `table.content(path?)` | A promise of the file, parsed. `path` is inside your interface's folder, resolved against the page; default `content/content.json`. Later calls resolve to the newest version. A failed read rejects, and calling again retries. |
+| `table.on('content', fn)` | `fn({ path, data })` when the host sends a newer version of a file you read. Never for a file you did not read. |
+
+In the desktop app, saving a file you read this way sends it to you instead of
+reloading the interface, so pucks, open menus and everything else you hold
+stay as they are. Saving any other file still reloads. Rebuild what depends on
+the content in your handler; anything that indexed into the old data (an open
+menu's position, say) may need to start over. The web simulator reloads on
+every save.
+
+On a production table, the host running your interface may fill the same file
+from a content system. You do not need to know which: write against your own
+file, keep its shape, and handle `content` events.
+
+## Host events
+
+Named moments between your interface and whatever runs the table. On a real
+installation that might be a docent's console saying "start over", or another
+screen that wants to know what a visitor chose. Planchette itself has nothing to
+say or hear, so in the simulator these come from you: fire them from the
+inspector's **Host events** panel, which also logs what your interface sends.
+
+```js
+table.on('host:reset', () => backToStart())           // in: the name after "host:"
+table.send('plate', { id: 'lattice', markerId: 3 })   // out
+```
+
+| Call | What it does |
+| ---- | ------------ |
+| `table.on('host:<name>', fn)` | `fn(data)` when the host sends that moment. `data` is whatever it sent, often `null`. |
+| `table.send(name, data?)` | Tell the host something happened. `data` must survive structured cloning: plain objects, arrays, strings, numbers. A host that is not listening ignores it; solo mode logs it to the console. |
+
+Neither is required, and nothing guarantees a host sends any particular name.
+Treat them as hooks: an interface must still work, start to finish, if no host
+event ever arrives. Agree the names with whoever builds the installation, and
+write them down in your interface's `CLAUDE.md`.
+
 ## Lookups
 
 | Call | Returns |
@@ -168,4 +222,6 @@ sim.touch({ mmX: 600, mmY: 400 })                                 // -> id
 sim.moveTouch(id, { mmX: 620 }); sim.endTouch(id)
 sim.loadApp('dial-demo'); sim.reload(); sim.clear()
 sim.state(); sim.apps
+sim.host('reset')                                                 // table.on('host:reset')
+sim.sends                                                         // what table.send sent, oldest first
 ```
