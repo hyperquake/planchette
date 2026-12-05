@@ -10,7 +10,12 @@ from one version to the next.
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- A folder with an `index.html` at its top opens as a workspace of one
+  interface (**File > Add Workspace…**): the app runs and watches it where it is
+  and seeds nothing into it, so a designer can work in a project repository's
+  `sketch/` folder directly.
 
 ## [0.2.0-beta.4] - 2026-12-04
 

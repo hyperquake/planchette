@@ -47,6 +47,12 @@ touching the outer ring loads a plate into the middle of the table. Then look at
 **File > New interface…**, give it a name, and the app scaffolds a folder with
 starter files and opens it for you.
 
+To work on an interface that lives somewhere else, such as the `sketch/` folder
+in a project's repository, choose that folder with **File > Add Workspace…**. A
+folder with an `index.html` at its top opens as a workspace of one interface:
+the app edits it where it is, adds nothing to it, and **New interface** is off
+until you switch back to a workspace folder.
+
 ## 4. Point an agent at it
 
 This is the part worth getting right. **Open the new interface's folder in Claude

@@ -474,6 +474,36 @@ try {
   const wsList = await evaluate('return await window.planchette.listWorkspaces()')
   check('workspace list reports the current folder', wsList?.current === workspace && Array.isArray(wsList?.recent))
 
+  // One interface's own folder, opened as the workspace (an exhibit repo's sketch/):
+  // it is the only interface, served from that folder, and nothing is written into it.
+  const single = path.join(workspace, 'my-test-rig')
+  await fs.mkdir(path.join(single, 'content'), { recursive: true })
+  await fs.writeFile(path.join(single, 'content', 'content.json'), '{"title":"one folder"}')
+  const before = (await fs.readdir(single)).sort().join()
+  await evaluate(`return await window.planchette.useWorkspace(${JSON.stringify(single)})`)
+  const one = await evaluate(`
+    const apps = await window.planchette.listApps()
+    const page = await fetch('/workspace/my-test-rig/index.html')
+    const text = await page.text()
+    const content = await fetch('/workspace/my-test-rig/content/content.json').then((r) => r.json(), () => null)
+    const other = await fetch('/workspace/dial-demo/index.html').then((r) => r.status)
+    let refused = ''
+    try { await window.planchette.createInterface('Another') } catch (err) { refused = String(err) }
+    return { apps, page: page.status, mapped: text.includes('importmap'), title: content?.title, other, refused }
+  `)
+  check(
+    'one interface folder opens as its only interface',
+    one?.apps?.length === 1 && one.apps[0] === 'my-test-rig' && one.page === 200 && one.mapped,
+    JSON.stringify(one?.apps),
+  )
+  check('its files are served from that folder', one?.title === 'one folder' && one?.other === 404)
+  check(
+    'nothing is seeded into it, and New interface is refused there',
+    (await fs.readdir(single)).sort().join() === before && /one interface/.test(one?.refused ?? ''),
+    one?.refused,
+  )
+  await evaluate(`return await window.planchette.useWorkspace(${JSON.stringify(workspace)})`)
+
   // The menus are the only way to reach settings and the inspector, and the
   // template is platform branched, so a menu that is wrong on Windows makes the
   // app unusable there. Windows is tested by CI rather than by eye, so assert it.
