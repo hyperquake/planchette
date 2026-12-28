@@ -95,8 +95,13 @@ description: Build or edit an interface for the Planchette touch-table simulator
 
 You are working on an interface for a large multitouch table that also tracks
 **pucks**: physical objects placed on the surface, each reporting its own
-identity, position, and rotation. The hardware is a 55 inch 4K panel, 1218 x 685
-millimetres, that several people use at once.
+identity, position, and rotation. Several people use it at once.
+
+The table's size depends on the project. The designer picks it in Planchette's
+**Surface** menu: 55 inch 4K (1218 x 685 mm) is only the default, and there are
+others, such as 75 inch 4K (1660 x 934 mm). Ask which table this is for if you do
+not know, and read the size from \`surface.widthMm\` and \`surface.heightMm\`
+rather than hardcoding it.
 
 ## Read these first
 

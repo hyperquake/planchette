@@ -2,8 +2,12 @@
 
 This folder is a **Planchette** workspace. Planchette simulates a large
 multitouch table that also tracks **pucks**: physical objects placed on the
-surface, each reporting its own identity, position, and rotation. The real
-hardware is a 55 inch 4K panel, 1218mm across, that four people can use at once.
+surface, each reporting its own identity, position, and rotation. Four people
+can use it at once.
+
+Tables come in different sizes. Pick the one you are designing for in the
+**Surface** menu: 55 inch 4K, 1218mm across, is only the default, and a 75 inch
+4K table is 1660mm across. Interfaces read the size from `surface`.
 
 Every subfolder here is one interface. They are ordinary HTML, CSS, and
 JavaScript: no build step, no install, no framework.

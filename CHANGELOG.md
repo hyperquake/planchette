@@ -10,7 +10,11 @@ from one version to the next.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- The workspace guides and the Claude skill no longer say the table is always 55
+  inches. They say to pick the real table's size in the **Surface** menu, and to
+  read it from `surface` rather than hardcode it.
 
 ## [0.2.0-beta.5] - 2026-12-05
 

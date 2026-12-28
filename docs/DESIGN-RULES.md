@@ -10,8 +10,11 @@ These are the habits that laptop-trained instincts get wrong, and the ones that
 decide whether an interface survives contact with the real table.
 
 - **Work in millimetres.** The viewport is 3840x2160, not a laptop. A design that
-  looks right in a browser window is usually mis-sized on a 55 inch table. Touch
+  looks right in a browser window is usually mis-sized on the table. Touch
   targets: 15mm minimum, 20mm preferred.
+- **Design at the real table's size.** Pick it in the **Surface** menu; 55 inch is
+  only the default. Tables with the same pixels can differ in millimetres, so read
+  `surface.widthMm` and `surface.heightMm` instead of hardcoding them.
 - **No hover states.** There is no cursor on a table. Anything discoverable only
   on hover is invisible.
 - **No modal dialogs, no global focus, no single "selected" thing.** Several

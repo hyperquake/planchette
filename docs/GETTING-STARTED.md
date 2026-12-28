@@ -113,9 +113,11 @@ read the console.
 
 ## Things that catch people out
 
-- **Sizes are in millimetres, not pixels.** The surface is 3840 by 2160 and
-  1218mm wide. Write `calc(20 * var(--mm))`, never `20px`. A design that looks
-  right on your laptop is usually wrong on the table.
+- **Sizes are in millimetres, not pixels.** The default surface is a 55 inch
+  table, 3840 by 2160 and 1218mm wide. If yours is another size, pick it in the
+  **Surface** menu first: a 75 inch table has the same pixels but is 1660mm wide.
+  Write `calc(20 * var(--mm))`, never `20px`. A design that looks right on your
+  laptop is usually wrong on the table.
 - **There is no cursor**, so no hover states. Anything only discoverable by
   hovering is invisible.
 - **Several people use the table at once.** No modal dialogs, and no single
