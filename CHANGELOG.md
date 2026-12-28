@@ -10,7 +10,10 @@ from one version to the next.
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- The Planchette wordmark lost its last letter on computers with Untitled Sans
+  installed. Its type is now outlined, so it looks the same everywhere.
 
 ## [0.2.0-beta.5] - 2026-12-05
 
