@@ -16,6 +16,11 @@ from one version to the next.
   inches. They say to pick the real table's size in the **Surface** menu, and to
   read it from `surface` rather than hardcode it.
 
+### Fixed
+
+- The Planchette wordmark lost its last letter on computers with Untitled Sans
+  installed. Its type is now outlined, so it looks the same everywhere.
+
 ## [0.2.0-beta.5] - 2026-12-05
 
 A fifth beta of 0.2.0. Interfaces can read their content with `table.content()`

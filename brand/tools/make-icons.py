@@ -17,7 +17,7 @@ Outputs, relative to the output root:
     public/favicon.ico       16, 32, 48
     public/favicon.svg       full bleed tile
     brand/mark-black.svg     bare mark, no tile
-    brand/lockup-*.svg       wordmark lockups, live text
+    brand/lockup-*.svg       wordmark lockups, outlined type
 
 Why two masters
 ---------------
@@ -164,35 +164,68 @@ def mark_svg(fill=BLACK):
             + _body_knockout(fill) + _ring() + "</svg>")
 
 
+# "Planchette" in Untitled Sans Regular at 100px, baseline at y=0, outlined by
+# outline-wordmark.py. Artwork, not live text: live text was cut off wherever the
+# viewer had Untitled Sans, which sets wider than the Helvetica fallback.
+WORD_W = 504.30
+WORD_PATH = (
+    "M35.8 -28.7C51.6 -28.7 60.8 -36 60.8 -50.1C60.8 -64.1 51.6 -71.4 35.7 "
+    "-71.4H9.3V0H17.8V-28.7ZM17.8 -35.9V-64.2H35.5C46.3 -64.2 52.2 -59.8 52.2 -50.1C52.2 -40.4 "
+    "46.3 -35.9 35.5 -35.9ZM82.3 0V-73.6H74V0ZM130.9 0H139.2C138.2 -3.3 138 -6.8 138 "
+    "-10.5V-33.6C138 -45.7 130.4 -51.5 118.2 -51.5C107.5 -51.5 99.5 -45.7 98.5 -35.5H106.5C107.1 "
+    "-41.3 111.3 -44.8 118 -44.8C124.9 -44.8 129.8 -41.4 129.8 -33.4V-30.5L113.6 -28.4C103.4 "
+    "-27.2 96.2 -23 96.2 -13.3C96.2 -4 103.7 1.1 112.5 1.1C120.9 1.1 127.8 -2.6 130 -8.5C130 -6.1 "
+    "130.3 -2.8 130.9 0ZM114.2 -5.2C107.9 -5.2 104.6 -8.8 104.6 -13.5C104.6 -20.3 109.8 -21.9 "
+    "116.1 -22.8L129.8 -24.3V-19.8C129.8 -10.1 122 -5.2 114.2 -5.2ZM163.3 "
+    "-50.3H155.3V0H163.6V-27.7C163.6 -39.8 169.7 -44.7 177.4 -44.7C185.3 -44.7 189.4 -39.9 189.4 "
+    "-30.6V0H197.7V-32.4C197.7 -44.4 191 -51.5 179.7 -51.5C172 -51.5 165.7 -47.3 163.3 "
+    "-41.1ZM211.3 -25.1C211.3 -9 221 1.2 235 1.2C246.2 1.2 253.6 -5.1 255.2 -15.9H247.3C245.9 "
+    "-9.2 241.8 -5.5 235 -5.5C225.1 -5.5 219.5 -13.3 219.5 -25.1C219.5 -36.9 225.1 -44.8 235 "
+    "-44.8C241.8 -44.8 245.9 -41.1 247.3 -34.4H255.2C253.6 -45.1 246.2 -51.5 235 -51.5C221 -51.5 "
+    "211.3 -41.2 211.3 -25.1ZM277.2 -41.1V-73.6H268.9V0H277.2V-27.7C277.2 -39.8 283.3 -44.7 291 "
+    "-44.7C298.9 -44.7 303 -39.9 303 -30.6V0H311.3V-32.4C311.3 -44.4 304.6 -51.5 293.3 "
+    "-51.5C285.6 -51.5 279.6 -47.5 277.2 -41.1ZM369.9 -14.8H362.1C360 -8.7 355.9 -5.4 349.1 "
+    "-5.4C339.5 -5.4 333.4 -11.8 333 -23.4H370.2V-26.7C370.2 -39.6 363.5 -51.5 348.6 -51.5C335.2 "
+    "-51.5 324.9 -41.3 324.9 -24.9C324.9 -8.7 334.9 1.2 349.1 1.2C358.9 1.2 367.6 -4.1 369.9 "
+    "-14.8ZM348.6 -44.8C357.6 -44.8 361.9 -38.1 362.1 -29.4H333.3C334.7 -39.7 340.7 -44.8 348.6 "
+    "-44.8ZM407.7 -7.4C404.5 -6.4 402.3 -6.2 400.4 -6.2C395.8 -6.2 393.1 -8 393.1 "
+    "-13.3V-44H406.4V-50.3H393.2V-63.1H385V-50.3H377.6V-44H385V-12.9C385 -3.6 389.7 0.8 398.9 "
+    "0.8C401.1 0.8 404 0.5 407.7 -0.6ZM444.6 -7.4C441.4 -6.4 439.2 -6.2 437.3 -6.2C432.7 -6.2 430 "
+    "-8 430 -13.3V-44H443.3V-50.3H430.1V-63.1H421.9V-50.3H414.5V-44H421.9V-12.9C421.9 -3.6 426.6 "
+    "0.8 435.8 0.8C438 0.8 440.9 0.5 444.6 -0.6ZM498.8 -14.8H491C488.9 -8.7 484.8 -5.4 478 "
+    "-5.4C468.4 -5.4 462.3 -11.8 461.9 -23.4H499.1V-26.7C499.1 -39.6 492.4 -51.5 477.5 "
+    "-51.5C464.1 -51.5 453.8 -41.3 453.8 -24.9C453.8 -8.7 463.8 1.2 478 1.2C487.8 1.2 496.5 -4.1 "
+    "498.8 -14.8ZM477.5 -44.8C486.5 -44.8 490.8 -38.1 491 -29.4H462.2C463.6 -39.7 469.6 -44.8 "
+    "477.5 -44.8Z"
+)
+
+
 def lockup_svg(horizontal=True, fill=BLACK):
-    """Type is live, not outlined: Untitled Sans is licensed. These are for
-    development use. The shipped lockup should be outlined artwork made once
-    from the licensed font. Ratios: mark height 1.52 cap heights, gap 0.62."""
+    """Mark plus outlined wordmark. Ratios: mark height 1.52 cap heights, gap 0.62."""
     cap = 72.0                      # cap height at 100px type, both faces
     mh = cap * 1.52
     mw = mh * MARK_W / MARK_H
     gap = cap * 0.62
-    word_w = 469.0                  # "Planchette" at 100px, Helvetica metrics
-    font = 'font-family="Untitled Sans, Helvetica, Arial, sans-serif" font-size="100"'
     inner_mark = _body_knockout(fill) + _ring()
     if horizontal:
-        w, h = mw + gap + word_w, mh
+        w, h = mw + gap + WORD_W, mh
         inner = (
             f'<svg x="0" y="0" width="{mw:.2f}" height="{mh:.2f}" '
             f'viewBox="{MARK_VIEWBOX}">{inner_mark}</svg>'
-            f'<text x="{mw + gap:.2f}" y="{mh / 2 + cap / 2:.2f}" {font} '
-            f'fill="{fill}">Planchette</text>'
+            f'<path transform="translate({mw + gap:.2f} {mh / 2 + cap / 2:.2f})" '
+            f'd="{WORD_PATH}" fill="{fill}"/>'
         )
     else:
         gap_v = mh * 0.42
-        w = max(mw, word_w)
+        w = max(mw, WORD_W)
         h = mh + gap_v + cap
         inner = (
             f'<svg x="{(w - mw) / 2:.2f}" y="0" width="{mw:.2f}" height="{mh:.2f}" '
             f'viewBox="{MARK_VIEWBOX}">{inner_mark}</svg>'
-            f'<text x="{w / 2:.2f}" y="{h:.2f}" text-anchor="middle" {font} '
-            f'fill="{fill}">Planchette</text>'
+            f'<path transform="translate({(w - WORD_W) / 2:.2f} {h:.2f})" '
+            f'd="{WORD_PATH}" fill="{fill}"/>'
         )
+        h += 2                      # round letters overshoot the baseline
     return _svg_open(f"0 0 {w:.2f} {h:.2f}", f"{w:.0f}", f"{h:.0f}") + inner + "</svg>"
 
 

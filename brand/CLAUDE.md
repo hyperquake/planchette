@@ -29,7 +29,7 @@ are generated artifacts of the same geometry:
 | `public/favicon.ico` | 16, 32, 48 |
 | `public/favicon.svg` | full bleed tile |
 | `brand/mark-*.svg` | the bare mark, no tile |
-| `brand/lockup-*.svg` | wordmark lockups, live text |
+| `brand/lockup-*.svg` | wordmark lockups, outlined type |
 
 `build/` is discovered by electron-builder because `electron-builder.yml` sets
 `buildResources: build`, and the filenames `icon.icns` and `icon.ico` are the
@@ -95,12 +95,11 @@ window. Do not substitute it into a horizontal space.
 Clear space is one mark height on all sides of the whole lockup. Below about
 120px wide, or 17px type, drop the type and use the mark alone.
 
-**The lockup SVGs contain live text**, because Untitled Sans is licensed and
-cannot be embedded here. They render correctly on a machine with the font and
-fall back to Helvetica elsewhere, which is approved but is not the same drawing.
-Treat them as development assets. The shipped lockup should be outlined once from
-the licensed font and then used as artwork, so a missing font can never quietly
-change it. That outlining has not been done yet.
+**The type in the lockups is outlined, not live text.** It used to be live, in a
+box sized for the Helvetica fallback, and lost its last letter for anyone who had
+Untitled Sans installed. The outline is the `WORD_PATH` constant in
+`make-icons.py`, made once from the licensed font by `outline-wordmark.py`. The
+font itself is licensed: never commit it or embed it in an SVG.
 
 ## Reference
 
