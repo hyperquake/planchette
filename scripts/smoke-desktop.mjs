@@ -555,6 +555,15 @@ try {
     one?.refused,
   )
   await evaluate(`return await window.planchette.useWorkspace(${JSON.stringify(workspace)})`)
+  // This switched folders over the bridge, not through the UI, so the UI never chose
+  // an interface for either one. A late file event while the single folder was open
+  // makes it list, find only my-test-rig, and load that, and nothing would load
+  // dial-demo again. Ask for it, and mark the old page so the reload is unmistakable.
+  await evaluate(`
+    document.getElementById('appframe').contentWindow.__smokeStamp = 3;
+    sim.loadApp('dial-demo');
+    return 1;
+  `)
 
   // The menus are the only way to reach settings and the inspector, and the
   // template is platform branched, so a menu that is wrong on Windows makes the
@@ -594,13 +603,14 @@ try {
     settings?.path,
   )
 
-  // And the puck arrangement survives that reload, which is the whole point.
+  // And the puck arrangement survives a reload, which is the whole point.
   const survived = await evaluate(`
-    const doc = document.getElementById('appframe').contentDocument;
-    for (let i = 0; i < 40 && doc.querySelectorAll('.dial').length === 0; i++) {
-      await new Promise(r => setTimeout(r, 100));
-    }
-    return { pucks: sim.state().pucks.length, dials: doc.querySelectorAll('.dial').length };
+    const f = document.getElementById('appframe');
+    // Looked up every time: a reload replaces the document.
+    const dials = () =>
+      f.contentWindow.__smokeStamp === 3 ? 0 : (f.contentDocument?.querySelectorAll('.dial').length ?? 0);
+    for (let i = 0; i < 80 && dials() === 0; i++) await new Promise(r => setTimeout(r, 100));
+    return { pucks: sim.state().pucks.length, dials: dials(), app: f.getAttribute('src') };
   `)
   check(
     'pucks survive the reload and the app rebuilds',
