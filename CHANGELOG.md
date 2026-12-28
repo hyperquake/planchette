@@ -10,6 +10,12 @@ from one version to the next.
 
 ## [Unreleased]
 
+### Changed
+
+- The workspace guides and the Claude skill no longer say the table is always 55
+  inches. They say to pick the real table's size in the **Surface** menu, and to
+  read it from `surface` rather than hardcode it.
+
 ### Fixed
 
 - The Planchette wordmark lost its last letter on computers with Untitled Sans
